@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:library_system/lib/core/constant/colors.dart';
+import 'package:library_system/lib/core/theme/app_colors.dart';
 import 'package:library_system/lib/pages/Onboarding_screen.dart';
-
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -31,7 +30,7 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: AppColors.primary,
+      backgroundColor: AppColors.primary,
       body: Center(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -43,12 +42,9 @@ class _SplashPageState extends State<SplashPage> {
                 height: 150.w,
                 padding: EdgeInsets.all(3.r),
                 decoration: BoxDecoration(
-       color: AppColors.primary,
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(24.r),
-                  border: Border.all(
-                    width: 1.5.w,
-                    color: AppColors.border
-                  ),
+                  border: Border.all(width: 1.5.w, color: AppColors.border),
                   boxShadow: [
                     BoxShadow(blurRadius: 15.r, offset: Offset(0, 8.h)),
                   ],
@@ -62,7 +58,7 @@ class _SplashPageState extends State<SplashPage> {
               Text(
                 "Read Realm",
                 style: TextStyle(
-                  color: AppColors.surface,
+                  color: AppColors.background,
                   fontSize: 40.sp,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.0,
@@ -93,7 +89,7 @@ class _SplashPageState extends State<SplashPage> {
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppColors.grey, fontSize: 10.sp),
               ),
-    
+
               SizedBox(height: 30.h),
               SizedBox(
                 width: 30.w,

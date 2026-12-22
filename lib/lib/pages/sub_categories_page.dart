@@ -1,6 +1,5 @@
-
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/constant/colors.dart';
+import 'package:library_system/lib/core/theme/app_colors.dart';
 
 class SubcategoriesPage extends StatefulWidget {
   final String categoryName;
@@ -59,15 +58,15 @@ class _SubcategoriesScreenState extends State<SubcategoriesPage> {
     List<String> subcategories = categories[widget.categoryName] ?? [];
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
         elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.surface),
+        iconTheme: const IconThemeData(color: AppColors.background),
         title: Text(
           widget.categoryName,
           style: const TextStyle(
-            color: AppColors.surface,
+            color: AppColors.background,
             fontWeight: FontWeight.normal,
           ),
         ),

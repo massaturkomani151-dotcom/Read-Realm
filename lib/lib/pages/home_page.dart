@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/constant/colors.dart';
-import 'package:library_system/lib/core/constant/favorites_store.dart';
+import 'package:library_system/lib/core/theme/app_colors.dart';
+import 'package:library_system/lib/models/favorites_store.dart';
 import 'package:library_system/lib/pages/book_details_Page.dart';
-import 'package:library_system/lib/pages/favorites_page.dart';
 import 'package:library_system/lib/pages/search_filter_page.dart';
 import 'package:library_system/lib/pages/sub_categories_page.dart';
 
@@ -11,8 +10,8 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-     return Scaffold(
-      backgroundColor: AppColors.surface,
+    return Scaffold(
+      backgroundColor: AppColors.background,
       body: SingleChildScrollView(
         child: Container(
           padding: const EdgeInsets.all(10),
@@ -28,7 +27,7 @@ class HomePage extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: Image.asset(
-                          'assets/images/read_realm.jpeg.jpeg',
+                          'assets/screen.png',
                           width: 50,
                           height: 50,
                           fit: BoxFit.cover,
@@ -389,7 +388,7 @@ class HomePage extends StatelessWidget {
                                     fit: BoxFit.cover,
                                     errorBuilder: (context, error, stackTrace) {
                                       return Container(
-                                        color: AppColors.surface,
+                                        color: AppColors.background,
                                         child: Icon(
                                           Icons.menu_book,
                                           size: 60,
@@ -559,41 +558,41 @@ class HomePage extends StatelessWidget {
         ),
       ),
 
-      // Bottom Navigation Bar
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: AppColors.surface,
-        type: BottomNavigationBarType.fixed,
-        currentIndex: 0,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: Colors.grey,
-        showUnselectedLabels: true,
-        onTap: (index) {
-          if (index == 2) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const FavoritesPage()),
-            );
-          }
-        },
-        items: [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            label: "Home",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_cart_checkout_outlined),
-            label: "My Requests",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.favorite_border),
-            label: "Favorites",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            label: "Profile",
-          ),
-        ],
-      ),
+      // // Bottom Navigation Bar
+      // bottomNavigationBar: BottomNavigationBar(
+      //   backgroundColor: AppColors.surface,
+      //   type: BottomNavigationBarType.fixed,
+      //   currentIndex: 0,
+      //   selectedItemColor: AppColors.primary,
+      //   unselectedItemColor: Colors.grey,
+      //   showUnselectedLabels: true,
+      //   onTap: (index) {
+      //     if (index == 2) {
+      //       Navigator.push(
+      //         context,
+      //         MaterialPageRoute(builder: (context) => const FavoritesPage()),
+      //       );
+      //     }
+      //   },
+      //   items: [
+      //     BottomNavigationBarItem(
+      //       icon: Icon(Icons.home_outlined),
+      //       label: "Home",
+      //     ),
+      //     BottomNavigationBarItem(
+      //       icon: Icon(Icons.shopping_cart_checkout_outlined),
+      //       label: "My Requests",
+      //     ),
+      //     BottomNavigationBarItem(
+      //       icon: Icon(Icons.favorite_border),
+      //       label: "Favorites",
+      //     ),
+      //     BottomNavigationBarItem(
+      //       icon: Icon(Icons.person_outline),
+      //       label: "Profile",
+      //     ),
+      //   ],
+      // ),
     );
   }
 }

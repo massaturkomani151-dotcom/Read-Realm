@@ -1,6 +1,5 @@
-
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/constant/colors.dart';
+import 'package:library_system/lib/core/theme/app_colors.dart';
 
 class SearchFilterPage extends StatefulWidget {
   const SearchFilterPage({super.key});
@@ -65,15 +64,15 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
         : ["All", ...categories.values.expand((items) => items).toList()];
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
         elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.surface),
+        iconTheme: const IconThemeData(color: AppColors.background),
         title: const Text(
           "Search & Filter",
           style: TextStyle(
-            color: AppColors.surface,
+            color: AppColors.background,
             fontWeight: FontWeight.bold,
           ),
         ),

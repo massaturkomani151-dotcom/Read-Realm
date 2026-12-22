@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:library_system/lib/pages/borrow_request_page.dart';
 import 'package:library_system/lib/pages/favorites_page.dart';
 import 'package:library_system/lib/pages/home_page.dart';
-import 'package:library_system/lib/pages/orders_page.dart';
 import 'package:library_system/lib/pages/profile_page.dart';
 
 
@@ -18,7 +18,7 @@ class _MainNavBarPageState extends State<MainNavBarPage> {
 
   List<Widget> pages = [
     const HomePage(),
-    const OrdersPage(),
+    const BorrowRequestPage(),
     const FavoritesPage(),
     const ProfilePage(),
   ];

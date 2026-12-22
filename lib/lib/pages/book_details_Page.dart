@@ -1,8 +1,7 @@
-
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/constant/colors.dart';
-import 'package:library_system/lib/core/constant/favorites_store.dart';
-
+import 'package:library_system/lib/core/theme/app_colors.dart';
+import 'package:library_system/lib/models/favorites_store.dart';
+import 'package:library_system/lib/pages/borrow_request_page.dart';
 
 class BookDetailsPage extends StatelessWidget {
   final String name;
@@ -31,7 +30,7 @@ class BookDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
         elevation: 0,
@@ -39,15 +38,12 @@ class BookDetailsPage extends StatelessWidget {
           onPressed: () {
             Navigator.pop(context);
           },
-          icon: const Icon(
-            Icons.arrow_back,
-            color: AppColors.surface,
-          ), 
+          icon: const Icon(Icons.arrow_back, color: AppColors.background),
         ),
         title: const Text(
           "Book Details",
           style: TextStyle(
-            color: AppColors.surface,
+            color: AppColors.background,
             fontWeight: FontWeight.normal,
           ),
         ),
@@ -171,8 +167,7 @@ class BookDetailsPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment
-                          .spaceBetween, 
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Row(
                           children: [
@@ -243,7 +238,16 @@ class BookDetailsPage extends StatelessWidget {
                 width: double.infinity,
                 height: 48,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return BorrowRequestPage();
+                        },
+                      ),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,

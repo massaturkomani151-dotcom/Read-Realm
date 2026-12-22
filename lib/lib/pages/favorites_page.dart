@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/constant/colors.dart';
-import 'package:library_system/lib/core/constant/favorites_store.dart';
+import 'package:library_system/lib/core/theme/app_colors.dart';
+import 'package:library_system/lib/models/favorites_store.dart';
 import 'package:library_system/lib/pages/book_details_Page.dart';
-
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
@@ -17,15 +16,15 @@ class _FavoritesPageState extends State<FavoritesPage> {
     final favorites = FavoritesStore.favorites.value;
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
         elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.surface),
+        iconTheme: const IconThemeData(color: AppColors.background),
         title: const Text(
           "My Favorites",
           style: TextStyle(
-            color: AppColors.surface,
+            color: AppColors.background,
             fontWeight: FontWeight.bold,
           ),
         ),

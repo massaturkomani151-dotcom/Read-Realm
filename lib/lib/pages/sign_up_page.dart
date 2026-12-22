@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:library_system/lib/core/constant/colors.dart';
+import 'package:library_system/lib/core/theme/app_colors.dart';
 import 'package:library_system/lib/pages/login_page.dart';
 import 'package:library_system/lib/pages/otp_page.dart';
-
 
 class SignUpPage extends StatelessWidget {
   SignUpPage({super.key});
@@ -18,7 +17,7 @@ class SignUpPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: AppColors.background,
       body: Center(
         child: SingleChildScrollView(
           child: Column(
@@ -36,7 +35,7 @@ class SignUpPage extends StatelessWidget {
               Text(
                 "Sign Up",
                 style: TextStyle(
-                  color:AppColors.primary,
+                  color: AppColors.primary,
                   fontSize: 28.sp,
                   fontWeight: FontWeight.bold,
                 ),
@@ -54,11 +53,8 @@ class SignUpPage extends StatelessWidget {
               Container(
                 margin: EdgeInsets.symmetric(horizontal: 20.w),
                 decoration: BoxDecoration(
-                  color:AppColors.white2,
-                  border: Border.all(
-                    color: AppColors.cream,
-                    width: 1.5.w,
-                  ),
+                  color: AppColors.onPrimary,
+                  border: Border.all(color: AppColors.cream, width: 1.5.w),
                   borderRadius: BorderRadius.circular(15.r),
                 ),
                 child: Padding(
@@ -261,7 +257,7 @@ class SignUpPage extends StatelessWidget {
                             ),
                             filled: true,
                             hintText: "••••••••",
-                            fillColor:AppColors.offWhite,
+                            fillColor: AppColors.offWhite,
                             contentPadding: EdgeInsets.symmetric(
                               horizontal: 16.w,
                               vertical: 14.h,
@@ -363,7 +359,7 @@ class SignUpPage extends StatelessWidget {
                           child: Text(
                             "Create Account & Continue",
                             style: TextStyle(
-                              color: AppColors.white2,
+                              color: AppColors.onPrimary,
                               fontSize: 15.sp,
                             ),
                           ),
