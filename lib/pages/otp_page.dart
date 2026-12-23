@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:library_system/lib/pages/home_page.dart';
-import 'package:library_system/lib/pages/min_nav_page.dart';
+import 'package:library_system/pages/home_page.dart';
+import 'package:library_system/pages/min_nav_page.dart';
+
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/otp_field_style.dart';
 import 'package:otp_text_field/style.dart';

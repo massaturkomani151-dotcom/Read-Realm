@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:library_system/lib/pages/min_nav_page.dart';
-import 'package:library_system/lib/pages/otp_page.dart';
-import 'package:library_system/lib/pages/sign_up_page.dart';
+import 'package:library_system/pages/min_nav_page.dart';
+import 'package:library_system/pages/otp_page.dart';
+import 'package:library_system/pages/sign_up_page.dart';
 
 
 class LoginPage extends StatelessWidget {

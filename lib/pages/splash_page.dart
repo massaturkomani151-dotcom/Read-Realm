@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:library_system/lib/core/theme/app_colors.dart';
-import 'package:library_system/lib/pages/Onboarding_screen.dart';
+import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/pages/Onboarding_screen.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});

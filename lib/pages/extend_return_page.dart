@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/theme/app_colors.dart';
+import 'package:library_system/core/theme/app_colors.dart';
 import '../models/book_item_model.dart';
 
 class ExtendReturnPage extends StatefulWidget {

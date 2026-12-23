@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:library_system/lib/pages/addresses_paymrnt_page.dart';
-import 'package:library_system/lib/pages/edit_profile.dart';
-import 'package:library_system/lib/pages/login_page.dart';
-import 'package:library_system/lib/pages/natifications_page.dart';
+import 'package:library_system/pages/addresses_paymrnt_page.dart';
+import 'package:library_system/pages/edit_profile.dart';
+import 'package:library_system/pages/login_page.dart';
+import 'package:library_system/pages/natifications_page.dart';
 
 
 class ProfilePage extends StatefulWidget {

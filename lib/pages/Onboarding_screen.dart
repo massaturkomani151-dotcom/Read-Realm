@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:library_system/lib/pages/login_page.dart';
-import 'package:library_system/lib/pages/min_nav_page.dart';
-import 'package:library_system/lib/pages/sign_up_page.dart';
+import 'package:library_system/pages/login_page.dart';
+import 'package:library_system/pages/min_nav_page.dart';
+import 'package:library_system/pages/sign_up_page.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});

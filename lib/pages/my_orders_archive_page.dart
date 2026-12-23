@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/theme/app_colors.dart';
-import 'package:library_system/lib/pages/order_details_status_page.dart';
+import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/pages/order_details_status_page.dart';
+
 import '../models/borrow_order_model.dart';
 
 class MyOrdersArchivePage extends StatefulWidget {

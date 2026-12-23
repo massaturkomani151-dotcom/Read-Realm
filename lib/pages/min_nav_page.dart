@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:library_system/lib/pages/borrow_request_page.dart';
-import 'package:library_system/lib/pages/favorites_page.dart';
-import 'package:library_system/lib/pages/home_page.dart';
-import 'package:library_system/lib/pages/profile_page.dart';
+import 'package:library_system/pages/borrow_request_page.dart';
+import 'package:library_system/pages/favorites_page.dart';
+import 'package:library_system/pages/home_page.dart';
+import 'package:library_system/pages/profile_page.dart';
 
 
 class MainNavBarPage extends StatefulWidget {

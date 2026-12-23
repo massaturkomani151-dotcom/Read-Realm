@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:library_system/lib/core/theme/app_colors.dart';
-import 'package:library_system/lib/models/saved_information_model.dart';
-import 'package:library_system/lib/pages/my_orders_archive_page.dart';
+import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/models/saved_information_model.dart';
+import 'package:library_system/pages/my_orders_archive_page.dart';
 
 import '../models/book_item_model.dart';
 import '../models/address_model.dart';

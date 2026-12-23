@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/theme/app_colors.dart';
-import 'package:library_system/lib/models/address_model.dart';
-import 'package:library_system/lib/models/payment_method_model.dart';
-import 'package:library_system/lib/models/saved_information_model.dart';
+import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/models/address_model.dart';
+import 'package:library_system/models/payment_method_model.dart';
+import 'package:library_system/models/saved_information_model.dart';
 
 class AddressesPaymrntPage extends StatefulWidget {
   const AddressesPaymrntPage({super.key});

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/theme/app_colors.dart';
-import 'package:library_system/lib/models/favorites_store.dart';
-import 'package:library_system/lib/pages/borrow_request_page.dart';
+import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/models/favorites_store.dart';
+import 'package:library_system/pages/borrow_request_page.dart';
 
 class BookDetailsPage extends StatelessWidget {
   final String name;

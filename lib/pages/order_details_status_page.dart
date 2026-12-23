@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/theme/app_colors.dart';
-import 'package:library_system/lib/pages/extend_return_page.dart';
+import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/pages/extend_return_page.dart';
 import '../models/borrow_order_model.dart';
 
 class OrderDetailsStatusPage extends StatelessWidget {

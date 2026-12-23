@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:library_system/lib/core/theme/app_colors.dart';
-import 'package:library_system/lib/models/favorites_store.dart';
-import 'package:library_system/lib/pages/book_details_Page.dart';
-import 'package:library_system/lib/pages/search_filter_page.dart';
-import 'package:library_system/lib/pages/sub_categories_page.dart';
+import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/models/favorites_store.dart';
+import 'package:library_system/pages/book_details_Page.dart';
+import 'package:library_system/pages/search_filter_page.dart';
+import 'package:library_system/pages/sub_categories_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
