@@ -1,31 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/models/book_model.dart';
 import 'package:library_system/models/favorites_store.dart';
 import 'package:library_system/pages/borrow_request_page.dart';
 
 class BookDetailsPage extends StatelessWidget {
-  final String name;
-  final String author;
-  final String category;
-  final String image_path;
-  final String price;
-  final String description;
-  final int quantity;
-  // final String maximumDuration;
-  final String id;
+  final BookModel bookModel;
 
-  const BookDetailsPage({
-    super.key,
-    required this.name,
-    required this.author,
-    required this.category,
-    required this.image_path,
-    required this.price,
-    required this.description,
-    required this.quantity,
-    // required this.maximumDuration,
-    required this.id,
-  });
+  const BookDetailsPage({super.key, required this.bookModel});
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +39,7 @@ class BookDetailsPage extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(15),
                 child: Image.network(
-                  image_path,
+                  bookModel.image_path,
                   width: 250,
                   height: 300,
                   fit: BoxFit.cover,
@@ -65,7 +47,7 @@ class BookDetailsPage extends StatelessWidget {
               ),
               const SizedBox(height: 15),
               Text(
-                category,
+                bookModel.category,
                 style: const TextStyle(
                   color: AppColors.secondary,
                   fontSize: 18,
@@ -73,7 +55,7 @@ class BookDetailsPage extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                name,
+                bookModel.name,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: AppColors.primary,
@@ -83,7 +65,7 @@ class BookDetailsPage extends StatelessWidget {
               ),
               const SizedBox(height: 5),
               Text(
-                "Author: $author",
+                "Author: ${bookModel.author}",
                 style: const TextStyle(color: AppColors.primary, fontSize: 15),
               ),
               const SizedBox(height: 20),
@@ -110,7 +92,7 @@ class BookDetailsPage extends StatelessWidget {
                             style: TextStyle(fontSize: 15),
                           ),
                           Text(
-                            "$quantity",
+                            "${bookModel.quantity}",
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 12,
@@ -142,7 +124,7 @@ class BookDetailsPage extends StatelessWidget {
                             style: TextStyle(fontSize: 15),
                           ),
                           Text(
-                            price,
+                            bookModel.price,
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 12,
@@ -191,7 +173,7 @@ class BookDetailsPage extends StatelessWidget {
                           valueListenable: FavoritesStore.favorites,
                           builder: (context, favorites, child) {
                             final isFavorite = favorites.any(
-                              (book) => book.id == id,
+                              (book) => book.id == bookModel.id,
                             );
                             return IconButton(
                               padding: EdgeInsets.zero,
@@ -199,12 +181,12 @@ class BookDetailsPage extends StatelessWidget {
                               onPressed: () {
                                 FavoritesStore.toggle(
                                   FavoriteBook(
-                                    id: id,
-                                    title: name,
-                                    author: author,
-                                    category: category,
-                                    imageUrl: image_path,
-                                    price: price,
+                                    id: bookModel.id,
+                                    title: bookModel.name,
+                                    author: bookModel.author,
+                                    category: bookModel.category,
+                                    imageUrl: bookModel.image_path,
+                                    price: bookModel.price,
                                   ),
                                 );
                               },
@@ -223,7 +205,7 @@ class BookDetailsPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      description,
+                      bookModel.description,
                       style: const TextStyle(
                         color: AppColors.primary,
                         fontSize: 16,

@@ -4,6 +4,7 @@ import 'package:library_system/models/favorites_store.dart';
 import 'package:library_system/pages/book_details_Page.dart';
 import 'package:library_system/pages/search_filter_page.dart';
 import 'package:library_system/pages/sub_categories_page.dart';
+import 'package:library_system/models/book_model.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -345,21 +346,24 @@ class HomePage extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (context) => BookDetailsPage(
-                            id: 'book_$index',
-                            name: "Clean Code",
-                            author: "Robert C. Martin",
-                            category: "Programming",
-                            image_path:
-                                "https://images.pexels.com/photos/28124384/pexels-photo-28124384/free-photo-of-a-book-on-a-bed-with-sunlight-shining-through-it.jpeg?cs=tinysrgb&dpr=1&w=500](https://images.pexels.com/photos/28124384/pexels-photo-28124384/free-photo-of-a-book-on-a-bed-with-sunlight-shining-through-it.jpeg?cs=tinysrgb&dpr=1&w=500)",
-                            price: "\$5",
-                            description:
-                                "A practical guide to writing clean and maintainable code.",
-                            quantity: 10,
-                            // maximumDuration: "14 days",
+                            bookModel: BookModel(
+                              id: 'book_$index',
+                              name: "Clean Code",
+                              author: "Robert C. Martin",
+                              category: "Programming",
+                              image_path:
+                                  "https://images.pexels.com/photos/28124384/pexels-photo-28124384/free-photo-of-a-book-on-a-bed-with-sunlight-shining-through-it.jpeg?cs=tinysrgb&dpr=1&w=500",
+                              price: "\$5",
+                              description:
+                                  "A practical guide to writing clean and maintainable code.",
+                              quantity: 10,
+                              // maximumDuration: "14 days",
+                            ),
                           ),
                         ),
                       );
                     },
+
                     child: Container(
                       decoration: BoxDecoration(
                         color: Colors.white,

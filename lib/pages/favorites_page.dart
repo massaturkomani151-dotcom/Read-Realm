@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/models/favorites_store.dart';
 import 'package:library_system/pages/book_details_Page.dart';
+import 'package:library_system/models/book_model.dart';
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
@@ -50,20 +51,23 @@ class _FavoritesPageState extends State<FavoritesPage> {
                         context,
                         MaterialPageRoute(
                           builder: (context) => BookDetailsPage(
-                            id: book.id,
-                            name: book.title,
-                            author: book.author,
-                            category: book.category,
-                            image_path: book.imageUrl,
-                            price: book.price,
-                            description:
-                                "A practical guide to writing clean and maintainable code.",
-                            quantity: 10,
-                            // maximumDuration: "14 days",
+                            bookModel: BookModel(
+                              id: book.id,
+                              name: book.title,
+                              author: book.author,
+                              category: book.category,
+                              image_path: book.imageUrl,
+                              price: book.price,
+                              description:
+                                  "A practical guide to writing clean code...", 
+                              quantity: 10,
+                              // maximumDuration: "14 days",
+                            ),
                           ),
                         ),
                       );
                     },
+
                     leading: Image.network(
                       book.imageUrl,
                       width: 60,

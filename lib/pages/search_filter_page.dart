@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/models/category_model.dart';
 
 class SearchFilterPage extends StatefulWidget {
   const SearchFilterPage({super.key});
@@ -17,51 +18,16 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
 
   String selectedCategory = "All";
 
-  final Map<String, List<String>> categories = {
-    "Science & Technology": [
-      "Programming & Web Development",
-      "Artificial Intelligence & Data Science",
-      "Mathematics & Statistics",
-      "Physics & Natural Sciences",
-      "Networking & Cybersecurity",
-    ],
-    "Literature": [
-      "Novels",
-      "Poetry",
-      "Prose & Reflections",
-      "Short Stories",
-      "Literary Criticism & Rhetoric",
-    ],
-    "History & Humanities": [
-      "History & Civilizations",
-      "Philosophy & Psychology",
-      "Sociology",
-      "Biographies & Memoirs",
-    ],
-    "Personal Development & Business": [
-      "Self-Development & Habits",
-      "Business & Project Management",
-      "Economics & Marketing",
-      "Communication & Leadership",
-    ],
-    "Hobbies & Arts": [
-      "Arts & Design",
-      "Music",
-      "Cooking & Culinary Arts",
-      "Health & Fitness",
-      "Travel & Adventures",
-    ],
-    "Children's Section": [
-      "Illustrated Children's Books",
-      "Educational Books for Kids",
-    ],
-  };
-
   @override
   Widget build(BuildContext context) {
     List<String> categoryOptions = selectedCategoryType == "Main Category"
-        ? ["All", ...categories.keys]
-        : ["All", ...categories.values.expand((items) => items).toList()];
+        ? ["All", ...CategoriesData.categories.keys]
+        : [
+            "All",
+            ...CategoriesData.categories.values
+                .expand((items) => items)
+                .toList(),
+          ];
 
     return Scaffold(
       backgroundColor: AppColors.background,
