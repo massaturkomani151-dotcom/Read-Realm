@@ -1,0 +1,269 @@
+{
+  "app_name": "Read Realm",
+  "app_tagline": "Your premier library, anytime",
+  "app_rent_tagline": "Rent print books with just a tap",
+
+  "common": {
+    "skip": "Skip",
+    "cancel": "Cancel",
+    "save": "Save",
+    "save_changes": "Save Changes",
+    "add": "Add",
+    "add_new": "Add New",
+    "delete": "Delete",
+    "remove": "Remove",
+    "continue": "Continue",
+    "back": "Back",
+    "confirm": "Confirm",
+    "submit": "Submit",
+    "default": "Default",
+    "set_as_default": "Set as Default",
+    "edit": "Edit",
+    "search": "Search",
+    "all": "All",
+    "see_all": "See All",
+    "cash": "Cash",
+    "card": "Card",
+    "pending": "Pending",
+    "completed": "Completed"
+  },
+
+  "navigation": {
+    "home": "Home",
+    "my_request": "My Request",
+    "my_requests": "My Requests",
+    "favorites": "Favorites",
+    "profile": "Profile"
+  },
+  "favorites": {
+    "my_favorites": "My Favorites",
+    "no_favorites": "No Favorites Yet!"
+  },
+
+  "auth": {
+    "login": "Login",
+    "login_welcome": "Welcome back to your digital library, Read Realm",
+    "enter_library": "Enter the Library",
+    "create_account_description": "Create your account to start borrowing books",
+    "create_account_continue": "Create Account & Continue",
+    "enter_verification_code": "Enter Verification Code",
+    "new_password": "New Password",
+    "logout": "Log Out",
+    "sign_up": "Sign Up",
+    "create_account": "Create Account",
+    "dont_have_account": "Don't have an account?",
+    "already_have_account": "Already have an account?",
+    "name": "Name",
+    "first_name": "First Name",
+    "full_name": "Full Name",
+    "email": "Email",
+    "mobile_number": "Mobile Number",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "forgot_password": "Forgot Password?",
+    "reset_password": "Reset Password",
+    "enter_new_password": "Enter New Password",
+    "otp": "OTP",
+    "verify": "Verify",
+    "send_otp": "Send OTP"
+  },
+
+  "validation": {
+    "enter_name": "Please enter your name",
+    "enter_first_name": "Please enter first name",
+    "enter_email": "Email field is empty",
+    "valid_email": "Please enter a valid email, example: email@email.com",
+    "enter_mobile": "Please enter mobile number",
+    "phone_8_digits": "Number must be 8 digits",
+    "phone_start_09": "Please enter valid phone start with 09",
+    "enter_phone": "Please enter phone",
+    "enter_password": "Please enter password",
+    "enter_new_password": "Please enter new password",
+    "confirm_password": "Please confirm your password",
+    "passwords_not_match": "Passwords do not match",
+    "select_new_return_date": "Please select a new return date.",
+    "select_return_date_every_book": "Please select a return date for every book.",
+    "select_at_least_one_book": "Please select at least one book.",
+    "select_payment_method": "Please select a payment method.",
+    "no_books_in_order": "There are no books in your order."
+  },
+
+  "home": {
+    "hello": "Hello {}!",
+    "categories": "Categories",
+    "available_books": "Available Books",
+    "science_technology": "Science & Technology",
+    "literature": "Literature",
+    "history_humanities": "History & Humanities",
+    "personal_development_business": "Personal Development & Business",
+    "hobbies_arts": "Hobbies & Arts",
+    "children_section": "Children's Section",
+    "programming": "Programming"
+  },
+
+  "book": {
+    "book_details": "Book Details",
+    "author": "Author",
+    "available_copies": "Available Copies",
+    "book_description": "Book Description",
+    "add_to_borrowing_cart": "Add to Borrowing Cart",
+    "available": "Available",
+    "borrowing_fee": "Borrowing Fee",
+    "clean_code": "Clean Code",
+    "clean_code_author": "Robert C. Martin",
+    "pragmatic_programmer": "The Pragmatic Programmer",
+    "pragmatic_author": "Andrew Hunt",
+    "flutter_guide": "Flutter Complete Guide",
+    "flutter_author": "Academind",
+    "remove_book": "Remove book",
+    "selected_books": "Selected Books",
+    "no_books_selected": "No books selected"
+  },
+
+  "borrow": {
+    "borrow_request": "Borrow Request",
+    "return_date": "Return Date",
+    "select_return_date": "Select Return Date",
+    "number_of_books": "Number of Books",
+    "total_price": "Total Price",
+    "continue": "Continue"
+  },
+
+  "order": {
+    "confirm_order": "Confirm Order",
+    "order_summary": "Order Summary",
+    "delivery_address": "Delivery Address",
+    "payment_method": "Payment Method",
+    "card_information": "Card Information",
+    "return_not_selected": "Return date not selected",
+    "return_date": "Return",
+    "active_requests": "Active Requests",
+    "borrowing_archive": "Borrowing Archive",
+    "order_date": "Order Date",
+    "order_details": "Order Details",
+    "extend_return_book": "Extend / Return Book",
+    "submit_extension_request": "Submit Extension Request",
+    "submit_return_request": "Submit Return Request",
+    "extension_submitted": "Extension request submitted successfully.",
+    "return_submitted": "Return request submitted successfully."
+  },
+
+  "address": {
+    "saved_information": "Saved Information",
+    "manage_information": "Manage your information",
+    "manage_description": "Manage your saved addresses and payment methods.",
+    "required_fields": "Please fill in all required fields.",
+    "address_updated": "Address updated successfully.",
+    "edit_address": "Edit Address",
+    "add_address": "Add New Address",
+    "saved_addresses": "Saved Addresses",
+    "no_saved_addresses": "No saved addresses yet.",
+    "address_added": "Address added successfully.",
+    "phone_number": "Phone Number",
+    "city": "City",
+    "street": "Street",
+    "additional_details": "Additional Details"
+  },
+
+  "payment": {
+    "edit_payment_method": "Edit Payment Method",
+    "enter_four_digits": "Enter exactly 4 digits.",
+    "payment_method_updated": "Payment method updated.",
+    "payment_methods": "Payment Methods",
+    "add_payment_method": "Add Payment Method",
+    "no_saved_payment_methods": "No saved payment methods yet.",
+    "no_payment_methods_available": "No payment methods available.",
+    "cash_on_delivery": "Cash on Delivery",
+    "pay_on_arrival": "Pay when your order arrives",
+    "visa_card": "Visa Card",
+    "card_number": "Card Number",
+    "last_four_digits": "Last 4 digits only",
+    "card_ending": "Card ending in",
+    "ending_in": "Ending in",
+    "payment_method_added": "Payment method added.",
+    "demo_card_info": "Demo only: use fictional information."
+  },
+
+  "profile": {
+    "profile_account": "Profile & Account",
+    "edit_profile": "Edit Profile",
+    "addresses_payment": "Addresses & Payment"
+  },
+
+  "onboarding": {
+    "welcome": "Welcome to Read Realm",
+    "luxury_reading": "A world of luxury reading in your hands",
+    "title": "Elevated Reading & Borrowing",
+    "description": "Borrow your favorites in one tap and track delivery right to your door",
+    "fast_delivery": "Fast Delivery",
+    "live_tracking": "Live order tracking",
+    "curated_library": "Curated Library",
+    "diverse_books": "Diverse books & tech",
+    "smart_alerts": "Smart Alerts & Renewal",
+    "reminders": "Due-date reminders & one-tap extensions"
+  },
+
+  "notifications": {
+    "notifications": "Notifications",
+    "no_notifications": "No notifications"
+  },
+
+   "search": {
+    "search_books": "Search books...",
+    "search_filter": "Search & Filter",
+    "search_by_title": "Search by book title...",
+    "search_by_author": "Search by author...",
+    "search_by_category": "Search by category...",
+    "search_by": "Search By",
+    "book_title": "Book Title",
+    "author": "Author",
+    "category": "Category",
+    "category_type": "Category Type",
+    "main_category": "Main Category",
+    "subcategory": "Subcategory",
+    "categories": {
+      "Science & Technology": "Science & Technology",
+      "Programming & Web Development": "Programming & Web Development",
+      "Artificial Intelligence & Data Science": "Artificial Intelligence & Data Science",
+      "Mathematics & Statistics": "Mathematics & Statistics",
+      "Physics & Natural Sciences": "Physics & Natural Sciences",
+      "Networking & Cybersecurity": "Networking & Cybersecurity",
+      "Literature": "Literature",
+      "Novels": "Novels",
+      "Poetry": "Poetry",
+      "Prose & Reflections": "Prose & Reflections",
+      "Short Stories": "Short Stories",
+      "Literary Criticism & Rhetoric": "Literary Criticism & Rhetoric",
+      "History & Humanities": "History & Humanities",
+      "History & Civilizations": "History & Civilizations",
+      "Philosophy & Psychology": "Philosophy & Psychology",
+      "Sociology": "Sociology",
+      "Biographies & Memoirs": "Biographies & Memoirs",
+      "Personal Development & Business": "Personal Development & Business",
+      "Self-Development & Habits": "Self-Development & Habits",
+      "Business & Project Management": "Business & Project Management",
+      "Economics & Marketing": "Economics & Marketing",
+      "Communication & Leadership": "Communication & Leadership",
+      "Hobbies & Arts": "Hobbies & Arts",
+      "Arts & Design": "Arts & Design",
+      "Music": "Music",
+      "Cooking & Culinary Arts": "Cooking & Culinary Arts",
+      "Health & Fitness": "Health & Fitness",
+      "Travel & Adventures": "Travel & Adventures",
+      "Children's Section": "Children's Section",
+      "Illustrated Children's Books": "Illustrated Children's Books",
+      "Educational Books for Kids": "Educational Books for Kids"
+    }
+  },
+
+
+  "sample": {
+    "damascus_syria": "Damascus, Syria",
+    "damascus": "Damascus",
+    "ahmad_ali": "Ahmad Ali",
+    "al_hamra_street": "Al Hamra Street",
+    "building_12_floor_2": "Building 12, Floor 2",
+    "mezzeh": "Mezzeh",
+    "near_main_park": "Near the main park"
+  }
+}

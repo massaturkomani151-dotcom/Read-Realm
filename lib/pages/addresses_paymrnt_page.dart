@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/models/address_model.dart';
@@ -93,24 +94,24 @@ context: context,
 builder: (dialogContext) {
 return AlertDialog(
 title: Text(
-isEditing ? 'Edit Address' : 'Add New Address',
+isEditing ? 'address.edit_address'.tr() : 'address.add_address'.tr(),
 ),
 content: SingleChildScrollView(
 child: Column(
 mainAxisSize: MainAxisSize.min,
 children: [
-_dialogField(nameController, 'Full Name'),
-_dialogField(phoneController, 'Phone Number'),
-_dialogField(cityController, 'City'),
-_dialogField(streetController, 'Street'),
-_dialogField(detailsController, 'Additional Details'),
+_dialogField(nameController, 'auth.full_name'.tr()),
+_dialogField(phoneController, 'address.phone_number'.tr()),
+_dialogField(cityController, 'address.city'.tr()),
+_dialogField(streetController, 'address.street'.tr()),
+_dialogField(detailsController, 'address.additional_details'.tr()),
 ],
 ),
 ),
 actions: [
 TextButton(
 onPressed: () => Navigator.pop(dialogContext),
-child: const Text('Cancel'),
+child: Text('common.cancel'.tr()),
 ),
 ElevatedButton(
 onPressed: () {
@@ -118,7 +119,7 @@ if (nameController.text.trim().isEmpty ||
 phoneController.text.trim().isEmpty ||
 cityController.text.trim().isEmpty) {
 showMessage(
-'Please fill in all required fields.',
+'address.required_fields'.tr(),
 );
 return;
 }
@@ -168,12 +169,12 @@ refreshData();
 
 showMessage(
 isEditing
-? 'Address updated successfully.'
-    : 'Address added successfully.',
+? 'address.address_updated'.tr()
+    : 'address.address_added'.tr(),
 );
 },
 child: Text(
-isEditing ? 'Save Changes' : 'Add Address',
+isEditing ? 'common.save_changes'.tr() : 'address.add_address'.tr(),
 ),
 ),
 ],
@@ -200,8 +201,8 @@ builder: (context, setDialogState) {
 return AlertDialog(
 title: Text(
 isEditing
-? 'Edit Payment Method'
-    : 'Add Payment Method',
+? 'payment.edit_payment_method'.tr()
+    : 'payment.add_payment_method'.tr(),
 ),
 content: Column(
 mainAxisSize: MainAxisSize.min,
@@ -213,15 +214,15 @@ setDialogState(() {
 selectedType = value!;
 });
 },
-child: const Column(
+child: Column(
 mainAxisSize: MainAxisSize.min,
 children: [
 RadioListTile<String>(
-title: Text('Cash on Delivery'),
+title: Text('payment.cash_on_delivery'.tr()),
 value: 'Cash',
 ),
 RadioListTile<String>(
-title: Text('Visa Card'),
+title: Text('payment.visa_card'.tr()),
 value: 'Card',
 ),
 ],
@@ -233,8 +234,8 @@ TextField(
 controller: lastFourController,
 keyboardType: TextInputType.number,
 maxLength: 4,
-decoration: const InputDecoration(
-labelText: 'Last 4 digits only',
+decoration: InputDecoration(
+labelText: 'payment.last_four_digits'.tr(),
 ),
 ),
 ],
@@ -242,7 +243,7 @@ labelText: 'Last 4 digits only',
 actions: [
 TextButton(
 onPressed: () => Navigator.pop(dialogContext),
-child: const Text('Cancel'),
+child: Text('common.cancel'.tr()),
 ),
 ElevatedButton(
 onPressed: () {
@@ -250,7 +251,7 @@ if (selectedType == 'Card' &&
 !RegExp(r'^\d{4}$').hasMatch(
 lastFourController.text.trim(),
 )) {
-showMessage('Enter exactly 4 digits.');
+showMessage('payment.enter_four_digits'.tr());
 return;
 }
 
@@ -306,12 +307,12 @@ refreshData();
 
 showMessage(
 isEditing
-? 'Payment method updated.'
-    : 'Payment method added.',
+? 'payment.payment_method_updated'.tr()
+    : 'payment.payment_method_added'.tr(),
 );
 },
 child: Text(
-isEditing ? 'Save Changes' : 'Add',
+isEditing ? 'common.save_changes'.tr() : 'common.add'.tr(),
 ),
 ),
 ],
@@ -406,8 +407,8 @@ backgroundColor: AppColors.background,
 appBar: AppBar(
 backgroundColor: AppColors.primary,
 foregroundColor: AppColors.background,
-title: const Text(
-'Saved Information',
+title: Text(
+'address.saved_information'.tr(),
 style: TextStyle(fontWeight: FontWeight.bold),
 ),
 ),
@@ -416,8 +417,8 @@ padding: const EdgeInsets.all(20),
 child: Column(
 crossAxisAlignment: CrossAxisAlignment.start,
 children: [
-const Text(
-'Manage your information',
+Text(
+'address.manage_information'.tr(),
 style: TextStyle(
 fontSize: 24,
 fontWeight: FontWeight.bold,
@@ -427,8 +428,8 @@ color: AppColors.primary,
 
 const SizedBox(height: 8),
 
-const Text(
-'Manage your saved addresses and payment methods.',
+Text(
+'address.manage_description'.tr(),
 style: TextStyle(
 color: AppColors.onSurfaceVariant,
 ),
@@ -440,8 +441,8 @@ const SizedBox(height: 28),
 Row(
 mainAxisAlignment: MainAxisAlignment.spaceBetween,
 children: [
-const Text(
-'Saved Addresses',
+Text(
+'address.saved_addresses'.tr(),
 style: TextStyle(
 fontSize: 19,
 fontWeight: FontWeight.bold,
@@ -451,7 +452,7 @@ color: AppColors.primary,
 TextButton.icon(
 onPressed: () => showAddressDialog(),
 icon: const Icon(Icons.add),
-label: const Text('Add New'),
+label: Text('common.add_new'.tr()),
 ),
 ],
 ),
@@ -459,7 +460,7 @@ label: const Text('Add New'),
 const SizedBox(height: 12),
 
 if (addresses.isEmpty)
-const Text('No saved addresses yet.'),
+Text('address.no_saved_addresses'.tr()),
 
 ...addresses.map(_buildAddressCard),
 
@@ -469,8 +470,8 @@ const SizedBox(height: 28),
 Row(
 mainAxisAlignment: MainAxisAlignment.spaceBetween,
 children: [
-const Text(
-'Payment Methods',
+Text(
+'payment.payment_methods'.tr(),
 style: TextStyle(
 fontSize: 19,
 fontWeight: FontWeight.bold,
@@ -480,14 +481,14 @@ color: AppColors.primary,
 TextButton.icon(
 onPressed: () => showPaymentDialog(),
 icon: const Icon(Icons.add),
-label: const Text('Add New'),
+label: Text('common.add_new'.tr()),
 ),
 ],
 ),
 
 const SizedBox(height: 12),
  if (paymentMethods.isEmpty)
-const Text('No saved payment methods yet.'),
+Text('payment.no_saved_payment_methods'.tr()),
 
 ...paymentMethods.map(_buildPaymentCard),
 ],
@@ -544,7 +545,7 @@ if (!address.isDefault)
 TextButton(
 onPressed: () =>
 setDefaultAddress(address.id),
-child: const Text('Set as Default'),
+child: Text('common.set_as_default'.tr()),
 ),
 
 const Spacer(),
@@ -612,8 +613,8 @@ Align(
 alignment: Alignment.centerLeft,
 child: Text(
 isCash
-? 'Pay when your order arrives'
-    : 'Card ending in ${payment.lastFourDigits}',
+? 'payment.pay_on_arrival'.tr()
+    : '${'payment.card_ending'.tr()} ${payment.lastFourDigits}',
 ),
 ),
 
@@ -625,7 +626,7 @@ if (!payment.isDefault)
 TextButton(
 onPressed: () =>
 setDefaultPayment(payment.id),
-child: const Text('Set as Default'),
+child: Text('common.set_as_default'.tr()),
 ),
 
 const Spacer(),
@@ -662,7 +663,7 @@ color: AppColors.primary,
 borderRadius: BorderRadius.circular(20),
 ),
 child: Text(
-'Default',
+'common.default'.tr(),
 style: TextStyle(
 color: AppColors.background,
 fontSize: 11,

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,7 +34,7 @@ class SignUpPage extends StatelessWidget {
               ),
               SizedBox(height: 10.h),
               Text(
-                "Sign Up",
+                "auth.sign_up".tr(),
                 style: TextStyle(
                   color: AppColors.primary,
                   fontSize: 28.sp,
@@ -42,7 +43,7 @@ class SignUpPage extends StatelessWidget {
               ),
               SizedBox(height: 5.h),
               Text(
-                "Create your account to start borrowing books",
+                "auth.create_account_description".tr(),
                 style: TextStyle(
                   color: AppColors.grey2,
                   fontSize: 12.sp,
@@ -69,7 +70,7 @@ class SignUpPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Full Name",
+                          "auth.full_name".tr(),
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,
@@ -80,7 +81,7 @@ class SignUpPage extends StatelessWidget {
                           controller: nameController,
                           validator: (val) {
                             if (val == null || val.trim().isEmpty) {
-                              return "Please enter your name";
+                              return "validation.enter_name".tr();
                             }
                             return null;
                           },
@@ -116,7 +117,7 @@ class SignUpPage extends StatelessWidget {
 
                         SizedBox(height: 12.h),
                         Text(
-                          "Email",
+                          "auth.email".tr(),
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,
@@ -131,9 +132,9 @@ class SignUpPage extends StatelessWidget {
                               r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
                             );
                             if (value == null || value.isEmpty) {
-                              return "Email field is empty";
+                              return "validation.enter_email".tr();
                             } else if (!emailValid.hasMatch(value)) {
-                              return "Please enter a valid email, example: email@email.com";
+                              return "validation.valid_email".tr();
                             }
                             return null;
                           },
@@ -169,7 +170,7 @@ class SignUpPage extends StatelessWidget {
                         SizedBox(height: 12.h),
 
                         Text(
-                          "Mobile Number",
+                          "auth.mobile_number".tr(),
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,
@@ -178,12 +179,13 @@ class SignUpPage extends StatelessWidget {
                         SizedBox(height: 5.h),
                         TextFormField(
                           controller: mobileController,
+
                           validator: (val) {
                             if (val == null || val.isEmpty) {
-                              return "Please enter mobile number";
+                              return "validation.enter_mobile".tr();
                             }
                             if (val.length < 8) {
-                              return "Number must be 8 digits";
+                              return "validation.phone_8_digits".tr();
                             }
                             return null;
                           },
@@ -193,8 +195,9 @@ class SignUpPage extends StatelessWidget {
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(8),
                           ],
+
                           decoration: InputDecoration(
-                            prefixText: "+963 09",
+                            prefixText: '+963 09',
                             prefixStyle: TextStyle(
                               color: AppColors.black,
                               fontSize: 14.sp,
@@ -230,7 +233,7 @@ class SignUpPage extends StatelessWidget {
 
                         SizedBox(height: 12.h),
                         Text(
-                          "Password",
+                          "auth.password".tr(),
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,
@@ -241,7 +244,7 @@ class SignUpPage extends StatelessWidget {
                           controller: passController,
                           validator: (val) {
                             if (val == null || val.isEmpty) {
-                              return "Please enter password";
+                              return "validation.enter_password".tr();
                             }
                             return null;
                           },
@@ -281,7 +284,7 @@ class SignUpPage extends StatelessWidget {
 
                         SizedBox(height: 12.h),
                         Text(
-                          "Confirm Password",
+                          "auth.confirm_password".tr(),
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,
@@ -292,10 +295,10 @@ class SignUpPage extends StatelessWidget {
                           controller: passwordController,
                           validator: (val) {
                             if (val == null || val.isEmpty) {
-                              return "Please confirm your password";
+                              return "validation.confirm_password".tr();
                             }
                             if (val != passController.text) {
-                              return "Passwords do not match";
+                              return "validation.passwords_not_match".tr();
                             }
                             return null;
                           },
@@ -349,6 +352,7 @@ class SignUpPage extends StatelessWidget {
                                 MaterialPageRoute(
                                   builder: (context) {
                                     return OtpPage(
+                                      isReset:false,
                                       //   phoneNumber:mobileController.text,
                                     );
                                   },
@@ -357,7 +361,7 @@ class SignUpPage extends StatelessWidget {
                             }
                           },
                           child: Text(
-                            "Create Account & Continue",
+                            "auth.create_account_continue".tr(),
                             style: TextStyle(
                               color: AppColors.onPrimary,
                               fontSize: 15.sp,
@@ -374,7 +378,7 @@ class SignUpPage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    "Already have an account?",
+                    "auth.already_have_account".tr(),
                     style: TextStyle(fontSize: 13.sp),
                   ),
                   InkWell(
@@ -389,7 +393,7 @@ class SignUpPage extends StatelessWidget {
                       );
                     },
                     child: Text(
-                      " Login",
+                      "auth.login".tr(),
                       style: TextStyle(
                         color: AppColors.secondary,
                         fontWeight: FontWeight.bold,

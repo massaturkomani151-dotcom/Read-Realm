@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 
@@ -69,8 +70,8 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
         backgroundColor: AppColors.primary,
         elevation: 0,
         iconTheme: const IconThemeData(color: AppColors.background),
-        title: const Text(
-          "Search & Filter",
+        title: Text(
+          "search.search_filter".tr(),
           style: TextStyle(
             color: AppColors.background,
             fontWeight: FontWeight.bold,
@@ -97,10 +98,10 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
                 },
                 decoration: InputDecoration(
                   hintText: selectedSearchType == "Book Title"
-                      ? "Search by book title..."
+                      ? "search.search_by_title".tr()
                       : selectedSearchType == "Author"
-                      ? "Search by author..."
-                      : "Search by category...",
+                      ? "search.search_by_author".tr()
+                      : "search.search_by_category".tr(),
                   prefixIcon: const Icon(Icons.search),
                   border: InputBorder.none,
                 ),
@@ -109,8 +110,8 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
 
             const SizedBox(height: 25),
 
-            const Text(
-              "Search By",
+            Text(
+              "search.search_by".tr(),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -123,44 +124,48 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
             Wrap(
               spacing: 10,
               runSpacing: 10,
-              children: ["Book Title", "Author", "Category"].map((type) {
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedSearchType = type;
-                      selectedCategory = "All";
-                    });
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 18,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selectedSearchType == type
-                          ? AppColors.primary
-                          : Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      type,
-                      style: TextStyle(
-                        color: selectedSearchType == type
-                            ? Colors.white
-                            : AppColors.primary,
-                        fontWeight: FontWeight.normal,
+              children:
+                  [
+                    {"value": "Book Title", "label": "search.book_title"},
+                    {"value": "Author", "label": "search.author"},
+                    {"value": "Category", "label": "search.category"},
+                  ].map((type) {
+                    final isSelected = selectedSearchType == type["value"];
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          selectedSearchType = type["value"]!;
+                          selectedCategory = "All";
+                        });
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected ? AppColors.primary : Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          type["label"]!.tr(),
+                          style: TextStyle(
+                            color: isSelected
+                                ? Colors.white
+                                : AppColors.primary,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                );
-              }).toList(),
+                    );
+                  }).toList(),
             ),
 
             if (selectedSearchType == "Category") ...[
               const SizedBox(height: 25),
 
-              const Text(
-                "Category Type",
+              Text(
+                "search.category_type".tr(),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -173,43 +178,51 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
               Wrap(
                 spacing: 10,
                 runSpacing: 10,
-                children: ["Main Category", "Subcategory"].map((type) {
-                  return GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        selectedCategoryType = type;
-                        selectedCategory = "All";
-                      });
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 18,
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                        color: selectedCategoryType == type
-                            ? AppColors.primary
-                            : Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        type,
-                        style: TextStyle(
-                          color: selectedCategoryType == type
-                              ? Colors.white
-                              : AppColors.primary,
-                          fontWeight: FontWeight.normal,
+                children:
+                    [
+                      {
+                        "value": "Main Category",
+                        "label": "search.main_category",
+                      },
+                      {"value": "Subcategory", "label": "search.subcategory"},
+                    ].map((type) {
+                      final isSelected = selectedCategoryType == type["value"];
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            selectedCategoryType = type["value"]!;
+                            selectedCategory = "All";
+                          });
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isSelected
+                                ? AppColors.primary
+                                : Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            type["label"]!.tr(),
+                            style: TextStyle(
+                              color: isSelected
+                                  ? Colors.white
+                                  : AppColors.primary,
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  );
-                }).toList(),
+                      );
+                    }).toList(),
               ),
 
               const SizedBox(height: 25),
 
-              const Text(
-                "Categories",
+              Text(
+                "home.categories".tr(),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -242,7 +255,9 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          category,
+                          category == "All"
+                              ? "common.all".tr()
+                              : "search.categories.$category".tr(),
                           style: TextStyle(
                             color: selectedCategory == category
                                 ? Colors.white

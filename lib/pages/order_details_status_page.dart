@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/pages/extend_return_page.dart';
@@ -193,7 +194,7 @@ class OrderDetailsStatusPage extends StatelessWidget {
                                 ),
                               ),
 
-                              child: const Text('Extend / Return Book'),
+                              child: Text('order.extend_return_book'.tr()),
                             ),
                           ),
                         ],
@@ -211,7 +212,7 @@ class OrderDetailsStatusPage extends StatelessWidget {
 
             _buildInfoCard(
               icon: Icons.location_on_outlined,
-              title: 'Delivery Address',
+              title: 'order.delivery_address'.tr(),
               value: order.deliveryAddress,
             ),
 
@@ -222,7 +223,7 @@ class OrderDetailsStatusPage extends StatelessWidget {
 
             _buildInfoCard(
               icon: Icons.payment_outlined,
-              title: 'Payment Method',
+              title: 'order.payment_method'.tr(),
               value: order.paymentMethod,
             ),
 
@@ -233,7 +234,7 @@ class OrderDetailsStatusPage extends StatelessWidget {
 
             _buildInfoCard(
               icon: Icons.calendar_today_outlined,
-              title: 'Order Date',
+              title: 'order.order_date'.tr(),
               value: formatDate(order.orderDate),
             ),
 
@@ -242,7 +243,7 @@ class OrderDetailsStatusPage extends StatelessWidget {
             // Total Price
             _buildInfoCard(
               icon: Icons.receipt_long_outlined,
-              title: 'Total Price',
+              title: 'borrow.total_price'.tr(),
               value: '${order.totalPrice}',
             ),
 

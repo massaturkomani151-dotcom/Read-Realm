@@ -1,7 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/models/favorites_store.dart';
 import 'package:library_system/pages/book_details_Page.dart';
+import 'package:library_system/pages/main_nav_page.dart';
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
@@ -17,22 +19,42 @@ class _FavoritesPageState extends State<FavoritesPage> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
+      // appBar: AppBar(
+      //   backgroundColor: AppColors.primary,
+      //   elevation: 0,
+      //   iconTheme: const IconThemeData(color: AppColors.background),
+      //   title: Text(
+      //     "favorites.my_favorites".tr(),
+      //     style: TextStyle(
+      //       color: AppColors.background,
+      //       fontWeight: FontWeight.bold,
+      //     ),
+      //   ),
+      // ),
       appBar: AppBar(
         backgroundColor: AppColors.primary,
         elevation: 0,
-        iconTheme: const IconThemeData(color: AppColors.background),
-        title: const Text(
-          "My Favorites",
+        title: Text(
+          "favorites.my_favorites".tr(),
           style: TextStyle(
             color: AppColors.background,
             fontWeight: FontWeight.bold,
           ),
         ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.background),
+          onPressed: () {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => MainNavBarPage()),
+            );
+          },
+        ),
       ),
       body: favorites.isEmpty
-          ? const Center(
+          ? Center(
               child: Text(
-                "No Favorites Yet!",
+                "favorites.no_favorites".tr(),
                 style: TextStyle(fontSize: 20, color: AppColors.primary),
               ),
             )

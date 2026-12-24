@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/models/favorites_store.dart';
@@ -40,8 +41,8 @@ class BookDetailsPage extends StatelessWidget {
           },
           icon: const Icon(Icons.arrow_back, color: AppColors.background),
         ),
-        title: const Text(
-          "Book Details",
+        title: Text(
+          "book.book_details".tr(),
           style: TextStyle(
             color: AppColors.background,
             fontWeight: FontWeight.normal,
@@ -83,7 +84,7 @@ class BookDetailsPage extends StatelessWidget {
               ),
               const SizedBox(height: 5),
               Text(
-                "Author: $author",
+                "${"book.author".tr()}: $author",
                 style: const TextStyle(color: AppColors.primary, fontSize: 15),
               ),
               const SizedBox(height: 20),
@@ -105,8 +106,8 @@ class BookDetailsPage extends StatelessWidget {
                             color: AppColors.primary,
                             size: 18,
                           ),
-                          const Text(
-                            "Available Copies",
+                          Text(
+                            "book.available_copies".tr(),
                             style: TextStyle(fontSize: 15),
                           ),
                           Text(
@@ -137,8 +138,8 @@ class BookDetailsPage extends StatelessWidget {
                             color: AppColors.secondary,
                             size: 18,
                           ),
-                          const Text(
-                            "Borrowing Fee",
+                          Text(
+                            "book.borrowing_fee".tr(),
                             style: TextStyle(fontSize: 15),
                           ),
                           Text(
@@ -169,7 +170,7 @@ class BookDetailsPage extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Row(
+                        Row(
                           children: [
                             Icon(
                               Icons.info_outline,
@@ -178,7 +179,7 @@ class BookDetailsPage extends StatelessWidget {
                             ),
                             SizedBox(width: 8),
                             Text(
-                              "Book Description",
+                              "book.book_description".tr(),
                               style: TextStyle(
                                 color: AppColors.primary,
                                 fontWeight: FontWeight.bold,
@@ -255,7 +256,7 @@ class BookDetailsPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(
@@ -265,7 +266,7 @@ class BookDetailsPage extends StatelessWidget {
                       ),
                       SizedBox(width: 8),
                       Text(
-                        "Add to Borrowing Cart",
+                        "book.add_to_borrowing_cart".tr(),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/models/favorites_store.dart';
@@ -34,11 +35,11 @@ class HomePage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Hello massa!",
+                            "home.hello".tr(args: ['massa']),
                             style: TextStyle(
                               color: AppColors.primary,
                               fontSize: 18,
@@ -85,7 +86,7 @@ class HomePage extends StatelessWidget {
                             Icon(Icons.search, color: Colors.grey),
                             SizedBox(width: 10),
                             Text(
-                              "Search books...",
+                              "search.search_books".tr(),
                               style: TextStyle(color: Colors.grey),
                             ),
                           ],
@@ -113,7 +114,7 @@ class HomePage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Categories",
+                    "home.categories".tr(),
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -139,7 +140,7 @@ class HomePage extends StatelessWidget {
                         color: AppColors.primary,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Text("All", style: TextStyle(color: Colors.white)),
+                      child: Text("common.all".tr(), style: TextStyle(color: Colors.white)),
                     ),
                     SizedBox(width: 10),
                     GestureDetector(
@@ -163,7 +164,7 @@ class HomePage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          "Science & Technology",
+                          "home.science_technology".tr(),
                           style: TextStyle(color: AppColors.primary),
                         ),
                       ),
@@ -190,7 +191,7 @@ class HomePage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          "Literature",
+                          "home.literature".tr(),
                           style: TextStyle(color: AppColors.primary),
                         ),
                       ),
@@ -217,7 +218,7 @@ class HomePage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          "History & Humanities",
+                          "home.history_humanities".tr(),
                           style: TextStyle(color: AppColors.primary),
                         ),
                       ),
@@ -244,7 +245,7 @@ class HomePage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          "Personal Development & Business",
+                          "home.personal_development_business".tr(),
                           style: TextStyle(color: AppColors.primary),
                         ),
                       ),
@@ -271,7 +272,7 @@ class HomePage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          "Hobbies & Arts",
+                          "home.hobbies_arts".tr(),
                           style: TextStyle(color: AppColors.primary),
                         ),
                       ),
@@ -298,7 +299,7 @@ class HomePage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
-                          "Children's Section",
+                          "home.children_section".tr(),
                           style: TextStyle(color: AppColors.primary),
                         ),
                       ),
@@ -314,7 +315,7 @@ class HomePage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Available Books",
+                    "home.available_books".tr(),
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -461,7 +462,7 @@ class HomePage extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Programming",
+                                  "home.programming".tr(),
                                   style: TextStyle(
                                     color: AppColors.tertiary,
                                     fontSize: 11,
@@ -505,7 +506,7 @@ class HomePage extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          "Available",
+                                          "book.available".tr(),
                                           style: TextStyle(
                                             color: Colors.grey,
                                             fontSize: 10,
@@ -526,7 +527,7 @@ class HomePage extends StatelessWidget {
                                           CrossAxisAlignment.end,
                                       children: [
                                         Text(
-                                          "Borrowing Fee",
+                                          "book.borrowing_fee".tr(),
                                           style: TextStyle(
                                             color: Colors.grey,
                                             fontSize: 10,

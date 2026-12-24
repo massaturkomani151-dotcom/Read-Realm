@@ -1,0 +1,269 @@
+{
+  "app_name": "عالم القراءة",
+  "app_tagline": "مكتبتك المميزة، في أي وقت",
+  "app_rent_tagline": "استعر الكتب الورقية بنقرة واحدة",
+
+  "common": {
+    "skip": "تخطي",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "save_changes": "حفظ التغييرات",
+    "add": "إضافة",
+    "add_new": "إضافة جديد",
+    "delete": "حذف",
+    "remove": "إزالة",
+    "continue": "متابعة",
+    "back": "رجوع",
+    "confirm": "تأكيد",
+    "submit": "إرسال",
+    "default": "افتراضي",
+    "set_as_default": "تعيين كافتراضي",
+    "edit": "تعديل",
+    "search": "بحث",
+    "all": "الكل",
+    "see_all": "عرض الكل",
+    "cash": "نقدًا",
+    "card": "بطاقة",
+    "pending": "قيد الانتظار",
+    "completed": "مكتمل"
+  },
+
+  "navigation": {
+    "home": "الرئيسية",
+    "my_request": "طلبي",
+    "my_requests": "طلباتي",
+    "favorites": "المفضلة",
+    "profile": "الملف الشخصي"
+  },
+  "favorites": {
+    "my_favorites": "مفضلتي",
+    "no_favorites": "لا توجد مفضلات بعد!"
+  },
+
+  "auth": {
+    "login": "تسجيل الدخول",
+    "login_welcome": "مرحبًا بعودتك إلى مكتبتك الرقمية، عالم القراءة",
+    "enter_library": "ادخل إلى المكتبة",
+    "create_account_description": "أنشئ حسابك لتبدأ استعارة الكتب",
+    "create_account_continue": "إنشاء الحساب والمتابعة",
+    "enter_verification_code": "أدخل رمز التحقق",
+    "new_password": "كلمة المرور الجديدة",
+    "logout": "تسجيل الخروج",
+    "sign_up": "إنشاء حساب",
+    "create_account": "إنشاء حساب",
+    "dont_have_account": "ليس لديك حساب؟",
+    "already_have_account": "لديك حساب بالفعل؟",
+    "name": "الاسم",
+    "first_name": "الاسم الأول",
+    "full_name": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "mobile_number": "رقم الهاتف",
+    "password": "كلمة المرور",
+    "confirm_password": "تأكيد كلمة المرور",
+    "forgot_password": "هل نسيت كلمة المرور؟",
+    "reset_password": "إعادة تعيين كلمة المرور",
+    "enter_new_password": "أدخل كلمة المرور الجديدة",
+    "otp": "رمز التحقق",
+    "verify": "تحقق",
+    "send_otp": "إرسال رمز التحقق"
+  },
+
+  "validation": {
+    "enter_name": "يرجى إدخال الاسم",
+    "enter_first_name": "يرجى إدخال الاسم الأول",
+    "enter_email": "حقل البريد الإلكتروني فارغ",
+    "valid_email": "يرجى إدخال بريد إلكتروني صالح، مثال: email@email.com",
+    "enter_mobile": "يرجى إدخال رقم الهاتف",
+    "phone_8_digits": "يجب أن يتكون الرقم من 8 أرقام",
+    "phone_start_09": "يرجى إدخال رقم هاتف صحيح يبدأ بـ 09",
+    "enter_phone": "يرجى إدخال رقم الهاتف",
+    "enter_password": "يرجى إدخال كلمة المرور",
+    "enter_new_password": "يرجى إدخال كلمة المرور الجديدة",
+    "confirm_password": "يرجى تأكيد كلمة المرور",
+    "passwords_not_match": "كلمتا المرور غير متطابقتين",
+    "select_new_return_date": "يرجى اختيار تاريخ إرجاع جديد.",
+    "select_return_date_every_book": "يرجى اختيار تاريخ الإرجاع لكل كتاب.",
+    "select_at_least_one_book": "يرجى اختيار كتاب واحد على الأقل.",
+    "select_payment_method": "يرجى اختيار طريقة الدفع.",
+    "no_books_in_order": "لا توجد كتب في طلبك."
+  },
+
+  "home": {
+    "hello": "مرحبًا {}!",
+    "categories": "الفئات",
+    "available_books": "الكتب المتاحة",
+    "science_technology": "العلوم والتكنولوجيا",
+    "literature": "الأدب",
+    "history_humanities": "التاريخ والعلوم الإنسانية",
+    "personal_development_business": "التطوير الشخصي والأعمال",
+    "hobbies_arts": "الهوايات والفنون",
+    "children_section": "قسم الأطفال",
+    "programming": "برمجة"
+  },
+
+  "book": {
+    "book_details": "تفاصيل الكتاب",
+    "author": "المؤلف",
+    "available_copies": "النسخ المتاحة",
+    "book_description": "وصف الكتاب",
+    "add_to_borrowing_cart": "إضافة إلى سلة الاستعارة",
+    "available": "متاح",
+    "borrowing_fee": "رسوم الاستعارة",
+    "clean_code": "الكود النظيف",
+    "clean_code_author": "روبرت سي. مارتن",
+    "pragmatic_programmer": "المبرمج العملي",
+    "pragmatic_author": "أندرو هنت",
+    "flutter_guide": "دليل Flutter الكامل",
+    "flutter_author": "أكاديميند",
+    "remove_book": "إزالة الكتاب",
+    "selected_books": "الكتب المحددة",
+    "no_books_selected": "لم يتم اختيار كتب"
+  },
+
+  "borrow": {
+    "borrow_request": "طلب استعارة",
+    "return_date": "تاريخ الإرجاع",
+    "select_return_date": "اختر تاريخ الإرجاع",
+    "number_of_books": "عدد الكتب",
+    "total_price": "السعر الإجمالي",
+    "continue": "متابعة"
+  },
+
+  "order": {
+    "confirm_order": "تأكيد الطلب",
+    "order_summary": "ملخص الطلب",
+    "delivery_address": "عنوان التوصيل",
+    "payment_method": "طريقة الدفع",
+    "card_information": "معلومات البطاقة",
+    "return_not_selected": "لم يتم اختيار تاريخ الإرجاع",
+    "return_date": "الإرجاع",
+    "active_requests": "الطلبات النشطة",
+    "borrowing_archive": "أرشيف الاستعارات",
+    "order_date": "تاريخ الطلب",
+    "order_details": "تفاصيل الطلب",
+    "extend_return_book": "تمديد / إرجاع الكتاب",
+    "submit_extension_request": "إرسال طلب التمديد",
+    "submit_return_request": "إرسال طلب الإرجاع",
+    "extension_submitted": "تم إرسال طلب التمديد بنجاح.",
+    "return_submitted": "تم إرسال طلب الإرجاع بنجاح."
+  },
+
+  "address": {
+    "saved_information": "المعلومات المحفوظة",
+    "manage_information": "إدارة معلوماتك",
+    "manage_description": "إدارة العناوين وطرق الدفع المحفوظة.",
+    "required_fields": "يرجى تعبئة جميع الحقول المطلوبة.",
+    "address_updated": "تم تحديث العنوان بنجاح.",
+    "edit_address": "تعديل العنوان",
+    "add_address": "إضافة عنوان جديد",
+    "saved_addresses": "العناوين المحفوظة",
+    "no_saved_addresses": "لا توجد عناوين محفوظة بعد.",
+    "address_added": "تمت إضافة العنوان بنجاح.",
+    "phone_number": "رقم الهاتف",
+    "city": "المدينة",
+    "street": "الشارع",
+    "additional_details": "تفاصيل إضافية"
+  },
+
+  "payment": {
+    "edit_payment_method": "تعديل طريقة الدفع",
+    "enter_four_digits": "أدخل 4 أرقام بالضبط.",
+    "payment_method_updated": "تم تحديث طريقة الدفع.",
+    "payment_methods": "طرق الدفع",
+    "add_payment_method": "إضافة طريقة دفع",
+    "no_saved_payment_methods": "لا توجد طرق دفع محفوظة بعد.",
+    "no_payment_methods_available": "لا توجد طرق دفع متاحة.",
+    "cash_on_delivery": "الدفع عند الاستلام",
+    "pay_on_arrival": "ادفع عند وصول طلبك",
+    "visa_card": "بطاقة فيزا",
+    "card_number": "رقم البطاقة",
+    "last_four_digits": "آخر 4 أرقام فقط",
+    "card_ending": "بطاقة تنتهي بـ",
+    "ending_in": "تنتهي بـ",
+    "payment_method_added": "تمت إضافة طريقة الدفع.",
+    "demo_card_info": "للاختبار فقط: استخدم معلومات وهمية."
+  },
+
+  "profile": {
+    "profile_account": "الملف الشخصي والحساب",
+    "edit_profile": "تعديل الملف الشخصي",
+    "addresses_payment": "العناوين والدفع"
+  },
+
+  "onboarding": {
+    "welcome": "مرحبًا بك في عالم القراءة",
+    "luxury_reading": "عالم من القراءة الفاخرة بين يديك",
+    "title": "قراءة واستعارة مميزة",
+    "description": "استعر كتبك المفضلة بنقرة واحدة وتابع التوصيل حتى باب منزلك",
+    "fast_delivery": "توصيل سريع",
+    "live_tracking": "تتبع مباشر للطلب",
+    "curated_library": "مكتبة مختارة",
+    "diverse_books": "كتب متنوعة وتقنية",
+    "smart_alerts": "تنبيهات ذكية وتجديد",
+    "reminders": "تذكيرات بموعد الإرجاع وتمديد بنقرة واحدة"
+  },
+
+  "notifications": {
+    "notifications": "الإشعارات",
+    "no_notifications": "لا توجد إشعارات"
+  },
+
+    "search": {
+    "search_books": "ابحث عن الكتب...",
+    "search_filter": "البحث والتصفية",
+    "search_by_title": "البحث حسب عنوان الكتاب...",
+    "search_by_author": "البحث حسب المؤلف...",
+    "search_by_category": "البحث حسب الفئة...",
+    "search_by": "البحث بواسطة",
+    "book_title": "عنوان الكتاب",
+    "author": "المؤلف",
+    "category": "الفئة",
+    "category_type": "نوع الفئة",
+    "main_category": "فئة رئيسية",
+    "subcategory": "فئة فرعية",
+    "categories": {
+      "Science & Technology": "العلوم والتكنولوجيا",
+      "Programming & Web Development": "البرمجة وتطوير الويب",
+      "Artificial Intelligence & Data Science": "الذكاء الاصطناعي وعلم البيانات",
+      "Mathematics & Statistics": "الرياضيات والإحصاء",
+      "Physics & Natural Sciences": "الفيزياء والعلوم الطبيعية",
+      "Networking & Cybersecurity": "الشبكات والأمن السيبراني",
+      "Literature": "الأدب",
+      "Novels": "روايات",
+      "Poetry": "شعر",
+      "Prose & Reflections": "نثر وخواطر",
+      "Short Stories": "قصص قصيرة",
+      "Literary Criticism & Rhetoric": "النقد الأدبي والبلاغة",
+      "History & Humanities": "التاريخ والعلوم الإنسانية",
+      "History & Civilizations": "التاريخ والحضارات",
+      "Philosophy & Psychology": "الفلسفة وعلم النفس",
+      "Sociology": "علم الاجتماع",
+      "Biographies & Memoirs": "السير الذاتية والمذكرات",
+      "Personal Development & Business": "التطوير الشخصي والأعمال",
+      "Self-Development & Habits": "تطوير الذات والعادات",
+      "Business & Project Management": "الأعمال وإدارة المشاريع",
+      "Economics & Marketing": "الاقتصاد والتسويق",
+      "Communication & Leadership": "التواصل والقيادة",
+      "Hobbies & Arts": "الهوايات والفنون",
+      "Arts & Design": "الفنون والتصميم",
+      "Music": "الموسيقى",
+      "Cooking & Culinary Arts": "الطبخ وفنون الطهي",
+      "Health & Fitness": "الصحة واللياقة البدنية",
+      "Travel & Adventures": "السفر والمغامرات",
+      "Children's Section": "قسم الأطفال",
+      "Illustrated Children's Books": "كتب الأطفال المصورة",
+      "Educational Books for Kids": "كتب تعليمية للأطفال"
+    }
+  },
+
+
+  "sample": {
+    "damascus_syria": "دمشق، سوريا",
+    "damascus": "دمشق",
+    "ahmad_ali": "أحمد علي",
+    "al_hamra_street": "شارع الحمرا",
+    "building_12_floor_2": "المبنى 12، الطابق 2",
+    "mezzeh": "المزة",
+    "near_main_park": "بالقرب من المنتزه الرئيسي"
+  }
+}

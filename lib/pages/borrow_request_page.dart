@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/pages/confirm_order_payment_page.dart';
@@ -94,9 +95,9 @@ void continueToNextScreen() {
 
 if (books.isEmpty) {
 ScaffoldMessenger.of(context).showSnackBar(
-const SnackBar(
+SnackBar(
 content: Text(
-'Please select at least one book.',
+'validation.select_at_least_one_book'.tr(),
 ),
 ),
 );
@@ -110,9 +111,9 @@ final hasMissingDate = books.any(
 
 if (hasMissingDate) {
 ScaffoldMessenger.of(context).showSnackBar(
-const SnackBar(
+SnackBar(
 content: Text(
-'Please select a return date for every book.',
+'validation.select_return_date_every_book'.tr(),
 ),
 ),
 );
@@ -139,8 +140,8 @@ backgroundColor: AppColors.background,
 appBar: AppBar(
 backgroundColor: AppColors.primary,
 foregroundColor: AppColors.background,
-title: const Text(
-'Borrow Request',
+title: Text(
+  'borrow.borrow_request'.tr(),
 style: TextStyle(
 fontWeight: FontWeight.bold,
 color: AppColors.background,
@@ -155,8 +156,8 @@ child: Column(
 crossAxisAlignment: CrossAxisAlignment.start,
 children: [
 
-const Text(
-'Selected Books',
+Text(
+'book.selected_books'.tr(),
 style: TextStyle(
 fontSize: 20,
 fontWeight: FontWeight.bold,
@@ -174,7 +175,7 @@ decoration: BoxDecoration(
 color: AppColors.surfaceContainerLow,
 borderRadius: BorderRadius.circular(14),
 ),
-child: const Column(
+child: Column(
 children: [
 Icon(
 Icons.menu_book,
@@ -183,7 +184,7 @@ color: AppColors.primary,
 ),
 SizedBox(height: 12),
 Text(
-'No books selected',
+'book.no_books_selected'.tr(),
 style: TextStyle(
 fontSize: 16,
 fontWeight: FontWeight.bold,
@@ -211,8 +212,8 @@ height: 52,
 child: ElevatedButton(
 onPressed: continueToNextScreen,
 
-child: const Text(
-'Continue',
+child: Text(
+'common.continue'.tr(),
 style: TextStyle(
 fontSize: 16,
 fontWeight: FontWeight.bold,
@@ -309,7 +310,7 @@ color: AppColors.secondary,
 size: 24,
 ),
 
-tooltip: 'Remove book',
+tooltip: 'book.remove_book'.tr(),
 ),
 ],
 ),
@@ -342,8 +343,8 @@ color: AppColors.secondary,
 
 const Divider(height: 28),
 
-const Text(
-'Return Date',
+Text(
+'borrow.return_date'.tr(),
 style: TextStyle(
 fontWeight: FontWeight.bold,
 color: AppColors.onSurface,
@@ -380,7 +381,7 @@ const SizedBox(width: 10),
 Expanded(
 child: Text(
 returnDates[book.id] == null
-? 'Select Return Date'
+? 'borrow.select_return_date'.tr()
     : formatDate(
 returnDates[book.id]!,
 ),
@@ -428,8 +429,8 @@ Row(
 mainAxisAlignment: MainAxisAlignment.spaceBetween,
 
 children: [
-const Text(
-'Number of Books',
+Text(
+'borrow.number_of_books'.tr(),
 style: TextStyle(
 color: AppColors.onSurfaceVariant,
 ),
@@ -450,8 +451,8 @@ const SizedBox(height: 14),
 Row(
 mainAxisAlignment: MainAxisAlignment.spaceBetween,
  children: [
-const Text(
-'Total Price',
+Text(
+'borrow.total_price'.tr(),
 style: TextStyle(
 fontWeight: FontWeight.bold,
 fontSize: 17,

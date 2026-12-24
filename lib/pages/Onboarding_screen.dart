@@ -1,7 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:library_system/pages/login_page.dart';
-import 'package:library_system/pages/min_nav_page.dart';
+import 'package:library_system/pages/main_nav_page.dart';
 import 'package:library_system/pages/sign_up_page.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -22,7 +23,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         automaticallyImplyLeading: false,
         centerTitle: true,
         title: Text(
-          "Welcome to Read Realm",
+          "onboarding.welcome".tr(),
           style: TextStyle(
             color: const Color(0xFFFCF9F2),
             fontSize: 20.sp,
@@ -46,7 +47,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 );
               },
               child: Text(
-                "skip",
+                "common.skip".tr(),
                 style: TextStyle(
                   color: const Color(0xFF0F233C),
                   fontSize: 13.sp,
@@ -89,7 +90,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
                         Expanded(
                           child: Text(
-                            "A world of luxury reading in your hands",
+                            "onboarding.luxury_reading".tr(),
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 15.sp,
@@ -103,7 +104,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
             ),
             Text(
-              "Elevated Reading & Borrowing",
+              "onboarding.title".tr(),
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: const Color(0xFF0F233C),
@@ -115,7 +116,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               child: Text(
-                "Borrow your favorites in one tap and track delivery right to your door",
+                "onboarding.description".tr(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: const Color(0xFF0F233C),
@@ -158,7 +159,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             SizedBox(height: 5.h),
                             Text(
-                              "Fast Delivery",
+                              "onboarding.fast_delivery".tr(),
                               style: TextStyle(
                                 color: Colors.black,
                                 fontSize: 17.sp,
@@ -167,7 +168,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             SizedBox(height: 5.h),
                             Text(
-                              "Live order tracking",
+                              "onboarding.live_tracking".tr(),
                               style: TextStyle(
                                 color: Colors.black,
                                 fontSize: 10.sp,
@@ -207,7 +208,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             SizedBox(height: 5.h),
                             Text(
-                              "Curated Library",
+                              "onboarding.curated_library".tr(),
                               style: TextStyle(
                                 color: Colors.black,
                                 fontSize: 17.sp,
@@ -216,7 +217,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             SizedBox(height: 5.h),
                             Text(
-                              "Diverse books & tech",
+                              "onboarding.diverse_books".tr(),
                               style: TextStyle(
                                 color: Colors.black,
                                 fontSize: 10.sp,
@@ -259,7 +260,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              "Smart Alerts & Renewal",
+                              "onboarding.smart_alerts".tr(),
                               style: TextStyle(
                                 color: const Color.fromARGB(255, 77, 48, 37),
                                 fontSize: 15.sp,
@@ -268,7 +269,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                             SizedBox(height: 4.h),
                             Text(
-                              "Due-date reminders & one-tap extensions",
+                              "onboarding.reminders".tr(),
                               style: TextStyle(
                                 color: const Color.fromARGB(255, 77, 48, 37),
                                 fontSize: 10.sp,
@@ -304,7 +305,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   );
                 },
                 child: Text(
-                  "Login",
+                  "auth.login".tr(),
                   style: TextStyle(color: Colors.white, fontSize: 16.sp),
                 ),
               ),
@@ -314,7 +315,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  "Don't have an account?",
+                  "auth.dont_have_account".tr(),
                   style: TextStyle(fontSize: 13.sp),
                 ),
                 InkWell(
@@ -329,7 +330,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     );
                   },
                   child: Text(
-                    " Sign up",
+                    "auth.sign_up".tr(),
                     style: TextStyle(
                       color: const Color(0xFF7F2833),
                       fontWeight: FontWeight.bold,

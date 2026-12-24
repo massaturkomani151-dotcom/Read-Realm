@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:library_system/core/theme/app_colors.dart';
@@ -142,7 +143,7 @@ sectionTitle('Payment Method'),
 const SizedBox(height: 14),
 
 if (paymentMethods.isEmpty)
-const Text('No payment methods available.')
+Text('payment.no_payment_methods_available'.tr())
 else
 RadioGroup<int>(
 groupValue: selectedPaymentId,
@@ -313,14 +314,14 @@ child: Column(
 children: [
 buildTextField(
 controller: fullNameController,
-label: 'Full Name',
+label: 'auth.full_name'.tr(),
 icon: Icons.person_outline,
 required: true,
 ),
 
 buildTextField(
 controller: phoneController,
-label: 'Phone Number',
+label: 'address.phone_number'.tr(),
 icon: Icons.phone_outlined,
 keyboardType: TextInputType.phone,
 required: true,
@@ -328,20 +329,20 @@ required: true,
 
 buildTextField(
 controller: cityController,
-label: 'City',
+label: 'address.city'.tr(),
 icon: Icons.location_city_outlined,
 required: true,
 ),
 
 buildTextField(
 controller: streetController,
-label: 'Street',
+label: 'address.street'.tr(),
 icon: Icons.signpost_outlined,
 ),
 
 buildTextField(
 controller: detailsController,
-label: 'Additional Details',
+label: 'address.additional_details'.tr(),
 icon: Icons.home_outlined,
 ),
 ],
@@ -495,7 +496,7 @@ FilteringTextInputFormatter.digitsOnly,
 ],
 
 decoration: InputDecoration(
-labelText: 'Card Number',
+labelText: 'payment.card_number'.tr(),
 prefixIcon: const Icon(Icons.credit_card),
 filled: true,
 fillColor: AppColors.background,

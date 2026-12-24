@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:library_system/core/theme/app_colors.dart';
@@ -19,7 +20,7 @@ class _SplashPageState extends State<SplashPage> {
         context,
         MaterialPageRoute(
           builder: (context) {
-            return const OnboardingScreen();
+            return const OnboardingScreen(); 
             // return storage.getString("token")==null ? OnboardingScreen() :HomePage();
           },
         ),
@@ -56,7 +57,7 @@ class _SplashPageState extends State<SplashPage> {
               ),
               SizedBox(height: 24.h),
               Text(
-                "Read Realm",
+                "app_name".tr(),
                 style: TextStyle(
                   color: AppColors.background,
                   fontSize: 40.sp,
@@ -75,7 +76,7 @@ class _SplashPageState extends State<SplashPage> {
               ),
               SizedBox(height: 10.h),
               Text(
-                "Your premier library, anytime",
+                "app_tagline".tr(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppColors.white1,
@@ -85,7 +86,7 @@ class _SplashPageState extends State<SplashPage> {
               ),
               SizedBox(height: 6.h),
               Text(
-                "Rent print books with just a tap",
+                "app_rent_tagline".tr(),
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppColors.grey, fontSize: 10.sp),
               ),

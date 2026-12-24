@@ -1,10 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:library_system/pages/min_nav_page.dart';
+import 'package:library_system/pages/main_nav_page.dart';
 import 'package:library_system/pages/otp_page.dart';
 import 'package:library_system/pages/sign_up_page.dart';
-
 
 class LoginPage extends StatelessWidget {
   LoginPage({super.key});
@@ -31,7 +31,7 @@ class LoginPage extends StatelessWidget {
               ),
               SizedBox(height: 10.h),
               Text(
-                "Log In",
+                "auth.login".tr(),
                 style: TextStyle(
                   color: const Color(0xFF0F233C),
                   fontSize: 28.sp,
@@ -40,7 +40,7 @@ class LoginPage extends StatelessWidget {
               ),
               SizedBox(height: 5.h),
               Text(
-                "Welcome back to your digital library, Read Realm",
+                "auth.login_welcome".tr(),
                 style: TextStyle(
                   color: const Color.fromARGB(255, 94, 91, 91),
                   fontSize: 12.sp,
@@ -70,7 +70,7 @@ class LoginPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Mobile Number",
+                          "auth.mobile_number".tr(),
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,
@@ -81,10 +81,10 @@ class LoginPage extends StatelessWidget {
                           controller: mobileController,
                           validator: (val) {
                             if (val == null || val.isEmpty) {
-                              return "Please enter mobile number";
+                              return "validation.enter_mobile".tr();
                             }
                             if (val.length < 8) {
-                              return "Number must be 8 digits";
+                              return "validation.phone_8_digits".tr();
                             }
                             return null;
                           },
@@ -129,8 +129,9 @@ class LoginPage extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 12.h),
+
                         Text(
-                          "Password",
+                          "auth.password".tr(),
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
                             fontSize: 16.sp,
@@ -142,7 +143,7 @@ class LoginPage extends StatelessWidget {
                           controller: passController,
                           validator: (val) {
                             if (val == null || val.isEmpty) {
-                              return "Please enter password";
+                              return "validation.enter_password".tr();
                             }
                             return null;
                           },
@@ -192,7 +193,7 @@ class LoginPage extends StatelessWidget {
                               );
                             },
                             child: Text(
-                              "Forgot Password?",
+                              "auth.forgot_password".tr(),
                               style: TextStyle(
                                 fontSize: 13.sp,
                                 color: const Color(0xFF7F2833),
@@ -225,7 +226,7 @@ class LoginPage extends StatelessWidget {
                             }
                           },
                           child: Text(
-                            "Enter the Library",
+                            "auth.enter_library".tr(),
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 15.sp,
@@ -242,7 +243,7 @@ class LoginPage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    "Don't have an account? ",
+                    "auth.dont_have_account".tr(),
                     style: TextStyle(fontSize: 13.sp),
                   ),
                   InkWell(
@@ -257,7 +258,7 @@ class LoginPage extends StatelessWidget {
                       );
                     },
                     child: Text(
-                      " Create a new account",
+                      "auth.create_account".tr(),
                       style: TextStyle(
                         color: const Color(0xFF7F2833),
                         fontWeight: FontWeight.bold,

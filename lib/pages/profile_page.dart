@@ -1,10 +1,11 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/pages/addresses_paymrnt_page.dart';
 import 'package:library_system/pages/edit_profile.dart';
 import 'package:library_system/pages/login_page.dart';
 import 'package:library_system/pages/natifications_page.dart';
-
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -42,7 +43,7 @@ class _ProfileScreenState extends State<ProfilePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Profile & Account',
+                      'profile.profile_account'.tr(),
                       style: TextStyle(color: Colors.grey, fontSize: 12.sp),
                     ),
                     Text(
@@ -76,6 +77,32 @@ class _ProfileScreenState extends State<ProfilePage> {
                       ),
                     );
                   },
+                ),
+                Row(
+                  children: [
+                    Text(
+                      context.locale.languageCode == 'ar' ? 'عربي' : 'English',
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 12.sp,
+                      ),
+                    ),
+                    SizedBox(width: 4.w),
+                    Switch(
+                      value: context.locale.languageCode == 'en',
+                      activeThumbColor: AppColors.onPrimary,
+                      activeTrackColor: AppColors.primary,
+                      inactiveThumbColor: AppColors.onPrimary,
+                      inactiveTrackColor: AppColors.outline,
+                      onChanged: (value) {
+                        if (context.locale.languageCode == 'en') {
+                          context.setLocale(Locale('ar'));
+                        } else {
+                          context.setLocale(Locale('en'));
+                        }
+                      },
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -145,7 +172,7 @@ class _ProfileScreenState extends State<ProfilePage> {
                               MaterialPageRoute(
                                 builder: (context) => EditProfile(
                                   firstNameController: firstNameController,
-                                  
+
                                   phoneController: phoneController,
                                 ),
                               ),
@@ -158,7 +185,7 @@ class _ProfileScreenState extends State<ProfilePage> {
                             color: const Color(0xFF141E2B),
                           ),
                           label: Text(
-                            'Edit Profile',
+                            'profile.edit_profile'.tr(),
                             style: TextStyle(
                               color: const Color(0xFF141E2B),
                               fontSize: 12.sp,
@@ -191,7 +218,7 @@ class _ProfileScreenState extends State<ProfilePage> {
                             color: const Color(0xFF141E2B),
                           ),
                           label: Text(
-                            'Addresses & Payment',
+                            'profile.addresses_payment'.tr(),
                             style: TextStyle(
                               color: const Color(0xFF141E2B),
                               fontSize: 11.sp,
@@ -212,7 +239,7 @@ class _ProfileScreenState extends State<ProfilePage> {
                 ],
               ),
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: 310.h),
             SizedBox(
               width: double.infinity,
               height: 48.h,
@@ -229,7 +256,7 @@ class _ProfileScreenState extends State<ProfilePage> {
                   size: 20.sp,
                 ),
                 label: Text(
-                  'Log Out',
+                  'auth.logout'.tr(),
                   style: TextStyle(
                     color: const Color(0xFFB71C1C),
                     fontWeight: FontWeight.bold,

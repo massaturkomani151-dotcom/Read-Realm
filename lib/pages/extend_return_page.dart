@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import '../models/book_item_model.dart';
@@ -43,7 +44,7 @@ class _ExtendReturnPageState extends State<ExtendReturnPage> {
   void submitExtensionRequest() {
     if (newReturnDate == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a new return date.')),
+        SnackBar(content: Text('validation.select_new_return_date'.tr())),
       );
       return;
     }
@@ -53,8 +54,8 @@ class _ExtendReturnPageState extends State<ExtendReturnPage> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Extension request submitted successfully.'),
+      SnackBar(
+        content: Text('order.extension_submitted'.tr()),
       ),
     );
   }
@@ -65,7 +66,7 @@ class _ExtendReturnPageState extends State<ExtendReturnPage> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Return request submitted successfully.')),
+      SnackBar(content: Text('order.return_submitted'.tr())),
     );
   }
 

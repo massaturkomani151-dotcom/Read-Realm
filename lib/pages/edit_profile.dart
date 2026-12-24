@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -35,7 +36,7 @@ class EditProfile extends StatelessWidget {
           ),
         ),
         title: Text(
-          'Edit Profile',
+          'profile.edit_profile'.tr(),
           style: TextStyle(
             color: const Color(0xFF141E2B),
             fontWeight: FontWeight.bold,
@@ -62,7 +63,7 @@ class EditProfile extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'First Name',
+                          'auth.first_name'.tr(),
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 13.sp,
@@ -90,7 +91,7 @@ class EditProfile extends StatelessWidget {
               SizedBox(height: 16.h),
 
               Text(
-                'Mobile Number',
+                'auth.mobile_number'.tr(),
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13.sp),
               ),
               SizedBox(height: 8.h),
@@ -118,17 +119,17 @@ class EditProfile extends StatelessWidget {
                   onPressed: () {
                     if (firstNameController.text.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Please enter first name')),
+                        SnackBar(content: Text('validation.enter_first_name'.tr())),
                       );
                     }  else if (phoneController.text.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Please enter phone')),
+                        SnackBar(content: Text('validation.enter_phone'.tr())),
                       );
                     } else if (!phoneController.text.startsWith('09')) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            'Please enter valid phone start with 09',
+                            'validation.phone_start_09'.tr(),
                           ),
                         ),
                       );
@@ -143,7 +144,7 @@ class EditProfile extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'Save Changes',
+                    'common.save_changes'.tr(),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16.sp,
