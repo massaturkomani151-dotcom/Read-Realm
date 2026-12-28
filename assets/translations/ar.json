@@ -41,7 +41,7 @@
   },
 
   "auth": {
-    "login": "تسجيل الدخول",
+    "login": " تسجيل الدخول",
     "login_welcome": "مرحبًا بعودتك إلى مكتبتك الرقمية، عالم القراءة",
     "enter_library": "ادخل إلى المكتبة",
     "create_account_description": "أنشئ حسابك لتبدأ استعارة الكتب",
@@ -49,8 +49,8 @@
     "enter_verification_code": "أدخل رمز التحقق",
     "new_password": "كلمة المرور الجديدة",
     "logout": "تسجيل الخروج",
-    "sign_up": "إنشاء حساب",
-    "create_account": "إنشاء حساب",
+    "sign_up": " إنشاء حساب",
+    "create_account": " إنشاء حساب",
     "dont_have_account": "ليس لديك حساب؟",
     "already_have_account": "لديك حساب بالفعل؟",
     "name": "الاسم",
@@ -75,6 +75,7 @@
     "valid_email": "يرجى إدخال بريد إلكتروني صالح، مثال: email@email.com",
     "enter_mobile": "يرجى إدخال رقم الهاتف",
     "phone_8_digits": "يجب أن يتكون الرقم من 8 أرقام",
+    "enter_verification_code": "يرجى إدخال رمز التحقق المكوّن من 4 أرقام",
     "phone_start_09": "يرجى إدخال رقم هاتف صحيح يبدأ بـ 09",
     "enter_phone": "يرجى إدخال رقم الهاتف",
     "enter_password": "يرجى إدخال كلمة المرور",
@@ -145,7 +146,24 @@
     "submit_extension_request": "إرسال طلب التمديد",
     "submit_return_request": "إرسال طلب الإرجاع",
     "extension_submitted": "تم إرسال طلب التمديد بنجاح.",
-    "return_submitted": "تم إرسال طلب الإرجاع بنجاح."
+    "return_submitted": "تم إرسال طلب الإرجاع بنجاح.",
+        "no_orders_found": "لا توجد طلبات",
+    "empty_subtitle": "ستظهر طلبات الاستعارة الخاصة بك هنا.",
+    "order_number": "طلب",
+    "borrowed_books": "الكتب المستعارة",
+    "view_details": "عرض التفاصيل",
+    "currency": "ل.س",
+    "borrowing_management": "إدارة الاستعارة",
+    "extend_borrowing": "تمديد الاستعارة",
+    "current_return_date": "تاريخ الإرجاع الحالي",
+    "new_return_date": "تاريخ الإرجاع الجديد",
+    "select_new_return_date_hint": "اختر تاريخ الإرجاع الجديد",
+    "request_submitted": "تم إرسال الطلب",
+    "return_request": "طلب إرجاع",
+    "ready_to_return": "هل أنت مستعد لإرجاع كتابك؟",
+    "submit_return_description": "أرسل طلب إرجاع لبدء عملية الإرجاع.",
+    "return_request_submitted": "تم إرسال طلب الإرجاع"
+
   },
 
   "address": {

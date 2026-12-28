@@ -1,3 +1,5 @@
+import 'package:library_system/core/constants/app_assets.dart';
+
 class BookItem {
   final int id;
   final String title;
@@ -10,8 +12,7 @@ class BookItem {
     required this.title,
     required this.author,
     required this.price,
-    required this.imageUrl
-
+    required this.imageUrl,
   });
 }
 
@@ -21,8 +22,7 @@ final List<BookItem> sampleBooks = [
     title: 'Clean Code',
     author: 'Robert C. Martin',
     price: 12000,
-    imageUrl: 'assets/images/clean_code.jpg'
-
+    imageUrl: AppAssets.cleanCodeBookCover,
   ),
 
   BookItem(
@@ -30,8 +30,7 @@ final List<BookItem> sampleBooks = [
     title: 'The Pragmatic Programmer',
     author: 'Andrew Hunt',
     price: 15000,
-    imageUrl: 'assets/images/pragmatic_programmer.jpg'
-
+    imageUrl: AppAssets.cleanCodeBookCover,
   ),
 
   BookItem(
@@ -39,7 +38,6 @@ final List<BookItem> sampleBooks = [
     title: 'Flutter Complete Guide',
     author: 'Academind',
     price: 18000,
-    imageUrl: 'assets/images/flutter_guide.jpg'
-
+    imageUrl: AppAssets.cleanCodeBookCover,
   ),
 ];

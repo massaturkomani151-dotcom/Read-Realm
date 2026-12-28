@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:library_system/core/constants/app_assets.dart';
+import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
-import 'package:library_system/pages/Onboarding_screen.dart';
+import 'package:library_system/pages/onboarding_screen.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -15,12 +17,12 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(AppSizes.splashDuration, () {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
           builder: (context) {
-            return const OnboardingScreen(); 
+            return const OnboardingScreen();
             // return storage.getString("token")==null ? OnboardingScreen() :HomePage();
           },
         ),
@@ -30,74 +32,90 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
+     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: AppColors.primary,
+       backgroundColor: isDark ? AppColors.darkBackground : AppColors.primary,
       body: Center(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSizes.horizontalPadding.w,
+          ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                width: 150.w,
-                height: 150.w,
-                padding: EdgeInsets.all(3.r),
+                width: AppSizes.logoSize.w,
+                height: AppSizes.logoSize.w,
+                padding: EdgeInsets.all(AppSizes.logoPadding.r),
                 decoration: BoxDecoration(
                   color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(24.r),
-                  border: Border.all(width: 1.5.w, color: AppColors.border),
+                  borderRadius: BorderRadius.circular(AppSizes.logoRadius.r),
+                  border: Border.all(
+                    width: AppSizes.logoBorderWidth.w,
+                    color: AppColors.border,
+                  ),
                   boxShadow: [
-                    BoxShadow(blurRadius: 15.r, offset: Offset(0, 8.h)),
+                    BoxShadow(
+                      blurRadius: AppSizes.logoShadowBlur.r,
+                      offset: Offset(0, AppSizes.logoShadowOffsetY.h),
+                    ),
                   ],
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20.r),
-                  child: Image.asset("assets/screen.png", fit: BoxFit.cover),
+                  borderRadius: BorderRadius.circular(
+                    AppSizes.logoImageRadius.r,
+                  ),
+                  child: Image.asset(AppAssets.logo, fit: BoxFit.cover),
                 ),
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: AppSizes.logoTitleSpacing.h),
               Text(
                 "app_name".tr(),
                 style: TextStyle(
                   color: AppColors.background,
-                  fontSize: 40.sp,
+                  fontSize: AppSizes.appNameFontSize.sp,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.0,
+                  letterSpacing: AppSizes.appNameLetterSpacing,
                 ),
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: AppSizes.textSpacing.h),
               Container(
-                width: 100.w,
-                height: 3.h,
+                width: AppSizes.underlineWidth.w,
+                height: AppSizes.underlineHeight.h,
                 decoration: BoxDecoration(
                   color: AppColors.border,
-                  borderRadius: BorderRadius.circular(1.r),
+                  borderRadius: BorderRadius.circular(
+                    AppSizes.underlineRadius.r,
+                  ),
                 ),
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: AppSizes.textSpacing.h),
               Text(
                 "app_tagline".tr(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppColors.white1,
-                  fontSize: 14.sp,
+                  fontSize: AppSizes.taglineFontSize.sp,
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              SizedBox(height: 6.h),
+              SizedBox(height: AppSizes.rentTaglineSpacing.h),
               Text(
                 "app_rent_tagline".tr(),
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.grey, fontSize: 10.sp),
+                style: TextStyle(
+                  color: AppColors.grey,
+                  fontSize: AppSizes.rentTaglineFontSize.sp,
+                ),
               ),
 
-              SizedBox(height: 30.h),
+              SizedBox(height: AppSizes.progressSpacing.h),
               SizedBox(
-                width: 30.w,
-                height: 30.w,
+                width: AppSizes.progressSize.w,
+                height: AppSizes.progressSize.w,
                 child: CircularProgressIndicator(
                   color: AppColors.gold,
-                  strokeWidth: 3.w,
+                  strokeWidth: AppSizes.progressStrokeWidth.w,
                 ),
               ),
             ],

@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/i18n/locals_keys.dart';
 import 'package:library_system/models/favorites_store.dart';
-import 'package:library_system/pages/book_details_Page.dart';
+import 'package:library_system/pages/book_details_page.dart';
 import 'package:library_system/pages/main_nav_page.dart';
 
 class FavoritesPage extends StatefulWidget {
@@ -16,26 +18,14 @@ class _FavoritesPageState extends State<FavoritesPage> {
   @override
   Widget build(BuildContext context) {
     final favorites = FavoritesStore.favorites.value;
-
+    final colors = Theme.of(context).colorScheme;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: AppColors.background,
-      // appBar: AppBar(
-      //   backgroundColor: AppColors.primary,
-      //   elevation: 0,
-      //   iconTheme: const IconThemeData(color: AppColors.background),
-      //   title: Text(
-      //     "favorites.my_favorites".tr(),
-      //     style: TextStyle(
-      //       color: AppColors.background,
-      //       fontWeight: FontWeight.bold,
-      //     ),
-      //   ),
-      // ),
       appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        elevation: 0,
+        backgroundColor: isDark ? AppColors.darkSurface : AppColors.primary,
+        elevation: AppSizes.size0,
         title: Text(
-          "favorites.my_favorites".tr(),
+          LocalsKeys.favoritesMyFavorites.tr(),
           style: TextStyle(
             color: AppColors.background,
             fontWeight: FontWeight.bold,
@@ -54,18 +44,20 @@ class _FavoritesPageState extends State<FavoritesPage> {
       body: favorites.isEmpty
           ? Center(
               child: Text(
-                "favorites.no_favorites".tr(),
-                style: TextStyle(fontSize: 20, color: AppColors.primary),
+                LocalsKeys.favoritesNoFavorites.tr(),
+                style: TextStyle(
+                  fontSize: AppSizes.size20,
+                  color: colors.onSurface,
+                ),
               ),
             )
           : ListView.builder(
-              padding: const EdgeInsets.only(bottom: 20),
+              padding: const EdgeInsets.only(bottom: AppSizes.size20),
               itemCount: favorites.length,
               itemBuilder: (context, index) {
                 final book = favorites[index];
 
                 return Card(
-                  color: Colors.white,
                   child: ListTile(
                     onTap: () {
                       Navigator.push(
@@ -76,7 +68,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
                             name: book.title,
                             author: book.author,
                             category: book.category,
-                            image_path: book.imageUrl,
+                            imagePath: book.imageUrl,
                             price: book.price,
                             description:
                                 "A practical guide to writing clean and maintainable code.",
@@ -88,20 +80,23 @@ class _FavoritesPageState extends State<FavoritesPage> {
                     },
                     leading: Image.network(
                       book.imageUrl,
-                      width: 60,
-                      height: 80,
+                      width: AppSizes.size60,
+                      height: AppSizes.size80,
                       fit: BoxFit.cover,
                     ),
                     title: Text(
                       book.title,
-                      style: const TextStyle(
-                        color: AppColors.primary,
+                      style: TextStyle(
+                        fontSize: AppSizes.size20,
+                        color: colors.onSurface,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     subtitle: Text(
                       "${book.author}\n${book.category}\n${book.price}",
-                      style: const TextStyle(color: Colors.grey),
+                      style: TextStyle(
+                        color: isDark ? AppColors.background : AppColors.grey2,
+                      ),
                     ),
                     trailing: IconButton(
                       onPressed: () {
@@ -109,7 +104,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
                           FavoritesStore.remove(book.id);
                         });
                       },
-                      icon: const Icon(Icons.favorite, color: Colors.red),
+                      icon: const Icon(Icons.favorite, color: AppColors.error),
                     ),
                   ),
                 );

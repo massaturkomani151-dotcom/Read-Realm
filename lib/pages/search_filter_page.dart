@@ -1,6 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/i18n/locals_keys.dart';
+import 'package:library_system/widgets/category_filter_chip.dart';
 
 class SearchFilterPage extends StatefulWidget {
   const SearchFilterPage({super.key});
@@ -60,218 +63,181 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
 
   @override
   Widget build(BuildContext context) {
+     final colors = Theme.of(context).colorScheme;
+     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     List<String> categoryOptions = selectedCategoryType == "Main Category"
         ? ["All", ...categories.keys]
         : ["All", ...categories.values.expand((items) => items).toList()];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
-        elevation: 0,
+        elevation: AppSizes.size0,
         iconTheme: const IconThemeData(color: AppColors.background),
         title: Text(
-          "search.search_filter".tr(),
+         LocalsKeys.searchFilter.tr(),
           style: TextStyle(
             color: AppColors.background,
             fontWeight: FontWeight.bold,
           ),
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Search Bar
-            Container(
-              height: 50,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: TextField(
-                onChanged: (value) {
-                  setState(() {
-                    searchText = value;
-                  });
-                },
-                decoration: InputDecoration(
-                  hintText: selectedSearchType == "Book Title"
-                      ? "search.search_by_title".tr()
-                      : selectedSearchType == "Author"
-                      ? "search.search_by_author".tr()
-                      : "search.search_by_category".tr(),
-                  prefixIcon: const Icon(Icons.search),
-                  border: InputBorder.none,
+      body: SingleChildScrollView(
+        child: Container(
+          padding: const EdgeInsets.all(AppSizes.size20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Search Bar
+              Container(
+                height: AppSizes.size50,
+                decoration: BoxDecoration(
+                color: isDark ? AppColors.darkSurface : AppColors.onPrimary,
+                  borderRadius: BorderRadius.circular(AppSizes.size12),
+                ),
+                child: TextField(
+                   style: TextStyle(color: colors.onSurface),
+                  onChanged: (value) {
+                    setState(() {
+                      searchText = value;
+                    });
+                  },
+                  decoration: InputDecoration(
+                    hintText: selectedSearchType == "Book Title"
+                        ? LocalsKeys.searchByTitle.tr()
+                        : selectedSearchType == "Author"
+                        ? LocalsKeys.searchByAuthor.tr()
+                        : LocalsKeys.searchByCategory.tr(),
+                        hintStyle: TextStyle(
+                    color: isDark ? AppColors.background : AppColors.grey2,),
+                    prefixIcon: Icon(Icons.search,color:isDark?AppColors.onPrimary:AppColors.primary,),
+                    border: InputBorder.none,
+                  ),
                 ),
               ),
-            ),
-
-            const SizedBox(height: 25),
-
-            Text(
-              "search.search_by".tr(),
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.primary,
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children:
-                  [
-                    {"value": "Book Title", "label": "search.book_title"},
-                    {"value": "Author", "label": "search.author"},
-                    {"value": "Category", "label": "search.category"},
-                  ].map((type) {
-                    final isSelected = selectedSearchType == type["value"];
-                    return GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          selectedSearchType = type["value"]!;
-                          selectedCategory = "All";
-                        });
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 18,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isSelected ? AppColors.primary : Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          type["label"]!.tr(),
-                          style: TextStyle(
-                            color: isSelected
-                                ? Colors.white
-                                : AppColors.primary,
-                            fontWeight: FontWeight.normal,
-                          ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
-            ),
-
-            if (selectedSearchType == "Category") ...[
-              const SizedBox(height: 25),
-
+        
+              const SizedBox(height: AppSizes.size25),
+        
               Text(
-                "search.category_type".tr(),
+               LocalsKeys.searchBy.tr(),
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: AppSizes.size18,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+                 color: colors.onSurface, 
                 ),
               ),
-
-              const SizedBox(height: 12),
-
+        
+              const SizedBox(height: AppSizes.size12),
+        
               Wrap(
-                spacing: 10,
-                runSpacing: 10,
+                spacing: AppSizes.size10,
+                runSpacing: AppSizes.size10,
                 children:
                     [
-                      {
-                        "value": "Main Category",
-                        "label": "search.main_category",
-                      },
-                      {"value": "Subcategory", "label": "search.subcategory"},
+                      {"value": "Book Title", "label":  LocalsKeys.searchBookTitle},
+                      {"value": "Author", "label":  LocalsKeys.searchAuthor},
+                      {"value": "Category", "label": LocalsKeys.searchCategory},
                     ].map((type) {
-                      final isSelected = selectedCategoryType == type["value"];
-                      return GestureDetector(
+                      final isSelected = selectedSearchType == type["value"];
+                      return CategoryFilterChip(
+                        label: type["label"]!.tr(),
+                        selected: isSelected,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSizes.size18,
+                          vertical: AppSizes.size10,
+                        ),
                         onTap: () {
                           setState(() {
-                            selectedCategoryType = type["value"]!;
+                            selectedSearchType = type["value"]!;
                             selectedCategory = "All";
                           });
                         },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isSelected
-                                ? AppColors.primary
-                                : Colors.white,
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text(
-                            type["label"]!.tr(),
-                            style: TextStyle(
-                              color: isSelected
-                                  ? Colors.white
-                                  : AppColors.primary,
-                              fontWeight: FontWeight.normal,
-                            ),
-                          ),
-                        ),
                       );
                     }).toList(),
               ),
-
-              const SizedBox(height: 25),
-
-              Text(
-                "home.categories".tr(),
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primary,
+        
+              if (selectedSearchType == "Category") ...[
+                const SizedBox(height: AppSizes.size25),
+        
+                Text(
+                   LocalsKeys.searchCategoryType.tr(),
+                  style: TextStyle(
+                    fontSize: AppSizes.size18,
+                    fontWeight: FontWeight.bold,
+                   color: colors.onSurface,
+                  ),
                 ),
-              ),
-
-              const SizedBox(height: 12),
-
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: categoryOptions.map((category) {
-                    return GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          selectedCategory = category;
-                        });
-                      },
-                      child: Container(
-                        margin: const EdgeInsets.only(right: 10),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 18,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          color: selectedCategory == category
-                              ? AppColors.primary
-                              : Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          category == "All"
-                              ? "common.all".tr()
-                              : "search.categories.$category".tr(),
-                          style: TextStyle(
-                            color: selectedCategory == category
-                                ? Colors.white
-                                : AppColors.primary,
-                            fontWeight: FontWeight.normal,
+        
+                const SizedBox(height: AppSizes.size12),
+        
+                Wrap(
+                  spacing: AppSizes.size10,
+                  runSpacing: AppSizes.size10,
+                  children:
+                      [
+                        {
+                          "value": "Main Category",
+                          "label": LocalsKeys.searchMainCategory,
+                        },
+                        {"value": "Subcategory", "label": LocalsKeys.searchSubcategory,},
+                      ].map((type) {
+                        final isSelected = selectedCategoryType == type["value"];
+                        return CategoryFilterChip(
+                          label: type["label"]!.tr(),
+                          selected: isSelected,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSizes.size18,
+                            vertical: AppSizes.size10,
                           ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
+                          onTap: () {
+                            setState(() {
+                              selectedCategoryType = type["value"]!;
+                              selectedCategory = "All";
+                            });
+                          },
+                        );
+                      }).toList(),
                 ),
-              ),
+        
+                const SizedBox(height: AppSizes.size25),
+        
+                Text(
+                  LocalsKeys.homeCategories.tr(),
+                  style: TextStyle(
+                    fontSize: AppSizes.size18,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.onSurface,
+                  ),
+                ),
+        
+                const SizedBox(height: AppSizes.size12),
+        
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: categoryOptions.map((category) {
+                      return CategoryFilterChip(
+                        label: category == "All"
+                            ?  LocalsKeys.commonAll.tr()
+                            : "search.categories.$category".tr(),
+                        selected: selectedCategory == category,
+                        margin: const EdgeInsets.only(right: AppSizes.size10),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSizes.size18,
+                          vertical: AppSizes.size10,
+                        ),
+                        onTap: () {
+                          setState(() {
+                            selectedCategory = category;
+                          });
+                        },
+                      );
+                    }).toList(),
+                  ),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

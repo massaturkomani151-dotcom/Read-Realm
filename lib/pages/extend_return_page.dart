@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/i18n/locals_keys.dart';
 import '../models/book_item_model.dart';
 
 class ExtendReturnPage extends StatefulWidget {
@@ -44,7 +46,7 @@ class _ExtendReturnPageState extends State<ExtendReturnPage> {
   void submitExtensionRequest() {
     if (newReturnDate == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('validation.select_new_return_date'.tr())),
+        SnackBar(content: Text(LocalsKeys.validationSelectNewReturnDate.tr())),
       );
       return;
     }
@@ -54,9 +56,7 @@ class _ExtendReturnPageState extends State<ExtendReturnPage> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('order.extension_submitted'.tr()),
-      ),
+      SnackBar(content: Text(LocalsKeys.orderExtensionSubmitted.tr())),
     );
   }
 
@@ -66,282 +66,299 @@ class _ExtendReturnPageState extends State<ExtendReturnPage> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('order.return_submitted'.tr())),
+      SnackBar(content: Text(LocalsKeys.orderReturnSubmitted.tr())),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: AppColors.background,
-
       appBar: AppBar(
-        backgroundColor: AppColors.primary,
+        backgroundColor: isDark ? AppColors.darkSurface : AppColors.primary,
         foregroundColor: AppColors.background,
-        title: const Text(
-          'Borrowing Management',
+        title: Text(
+          LocalsKeys.orderBorrowingManagement.tr(),
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
 
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppSizes.size20),
 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Book Information
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(16),
-              ),
+            Card(
+              margin: EdgeInsets.zero,
 
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
-                      widget.book.imageUrl,
-                      width: 75,
-                      height: 100,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          width: 75,
-                          height: 100,
-                          color: AppColors.surfaceContainer,
-                          child: const Icon(Icons.menu_book, size: 35),
-                        );
-                      },
-                    ),
-                  ),
-
-                  const SizedBox(width: 14),
-
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget.book.title,
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.onSurface,
-                          ),
-                        ),
-
-                        const SizedBox(height: 7),
-
-                        Text(
-                          widget.book.author,
-                          style: const TextStyle(
-                            color: AppColors.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 28),
-            // Extend Borrowing Section
-            const Text(
-              'Extend Borrowing',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: AppColors.primary,
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.outline),
-              ),
-
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Current Return Date',
-                    style: TextStyle(color: AppColors.onSurfaceVariant),
-                  ),
-
-                  const SizedBox(height: 6),
-
-                  Text(
-                    formatDate(widget.currentReturnDate),
-                    style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.onSurface,
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  const Text(
-                    'New Return Date',
-                    style: TextStyle(color: AppColors.onSurfaceVariant),
-                  ),
-
-                  const SizedBox(height: 10),
-
-                  InkWell(
-                    onTap: selectNewReturnDate,
-                    borderRadius: BorderRadius.circular(12),
-
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(15),
-                      decoration: BoxDecoration(
-                        color: AppColors.background,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.outline),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSizes.size16),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(AppSizes.size10),
+                      child: Image.asset(
+                        widget.book.imageUrl,
+                        width: AppSizes.size75,
+                        height: AppSizes.size100,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            width: AppSizes.size75,
+                            height: AppSizes.size100,
+                            color: colors.surface,
+                            child: Icon(
+                              Icons.menu_book,
+                              size: AppSizes.size35,
+                              color: colors.primary,
+                            ),
+                          );
+                        },
                       ),
+                    ),
 
-                      child: Row(
+                    const SizedBox(width: AppSizes.size14),
+
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
-                            Icons.calendar_month_outlined,
-                            color: AppColors.secondary,
-                          ),
-
-                          const SizedBox(width: 10),
-
-                          Expanded(
-                            child: Text(
-                              newReturnDate == null
-                                  ? 'Select new return date'
-                                  : formatDate(newReturnDate!),
-                              style: const TextStyle(
-                                color: AppColors.onSurface,
-                              ),
+                          Text(
+                            widget.book.title,
+                            style: TextStyle(
+                              fontSize: AppSizes.size17,
+                              fontWeight: FontWeight.bold,
+                              color: colors.onSurface,
                             ),
                           ),
 
-                          const Icon(
-                            Icons.keyboard_arrow_down,
-                            color: AppColors.primary,
+                          const SizedBox(height: AppSizes.size7),
+
+                          Text(
+                            widget.book.author,
+                            style: TextStyle(
+                              color: isDark
+                                  ? AppColors.background
+                                  : AppColors.grey2,
+                            ),
                           ),
                         ],
                       ),
                     ),
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: extensionRequested
-                          ? null
-                          : submitExtensionRequest,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: AppColors.background,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Text(
-                        extensionRequested
-                            ? 'Request Submitted'
-                            : 'Submit Extension Request',
-                      ),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
 
-            const SizedBox(height: 30),
-            // Return Request Section
-            const Text(
-              'Return Request',
+            const SizedBox(height: AppSizes.size28),
+            // Extend Borrowing Section
+            Text(
+              LocalsKeys.orderExtendBorrowing.tr(),
               style: TextStyle(
-                fontSize: 20,
+                fontSize: AppSizes.size20,
                 fontWeight: FontWeight.bold,
-                color: AppColors.primary,
+                color: colors.onSurface,
               ),
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.size12),
 
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.outline),
-              ),
+            Card(
+              margin: EdgeInsets.zero,
 
-              child: Column(
-                children: [
-                  const Icon(
-                    Icons.assignment_return_outlined,
-                    size: 42,
-                    color: AppColors.secondary,
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  const Text(
-                    'Ready to return your book?',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.onSurface,
+              child: Padding(
+                padding: const EdgeInsets.all(AppSizes.size18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      LocalsKeys.orderCurrentReturnDate.tr(),
+                      style: TextStyle(
+                        color: isDark ? AppColors.background : AppColors.grey2,
+                      ),
                     ),
-                  ),
 
-                  const SizedBox(height: 8),
+                    const SizedBox(height: AppSizes.size6),
 
-                  const Text(
-                    'Submit a return request to start the return process.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.onSurfaceVariant),
-                  ),
+                    Text(
+                      formatDate(widget.currentReturnDate),
+                      style: TextStyle(
+                        fontSize: AppSizes.size17,
+                        fontWeight: FontWeight.bold,
+                        color: colors.onSurface,
+                      ),
+                    ),
 
-                  const SizedBox(height: 18),
+                    const SizedBox(height: AppSizes.size20),
 
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton(
-                      onPressed: returnRequested ? null : submitReturnRequest,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.secondary,
-                        side: const BorderSide(color: AppColors.secondary),
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                    Text(
+                      LocalsKeys.orderNewReturnDate.tr(),
+                      style: TextStyle(
+                        color: isDark ? AppColors.background : AppColors.grey2,
+                      ),
+                    ),
+
+                    const SizedBox(height: AppSizes.size10),
+
+                    InkWell(
+                      onTap: selectNewReturnDate,
+                      borderRadius: BorderRadius.circular(AppSizes.size12),
+
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(AppSizes.size15),
+                        decoration: BoxDecoration(
+                          color: colors.surface,
+                          borderRadius: BorderRadius.circular(AppSizes.size12),
+                          border: Border.all(color: colors.outline),
+                        ),
+
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.calendar_month_outlined,
+                              color: colors.primary,
+                            ),
+
+                            const SizedBox(width: AppSizes.size10),
+
+                            Expanded(
+                              child: Text(
+                                newReturnDate == null
+                                    ? LocalsKeys.orderSelectNewReturnDateHint
+                                          .tr()
+                                    : formatDate(newReturnDate!),
+                                style: TextStyle(color: colors.onSurface),
+                              ),
+                            ),
+
+                            Icon(
+                              Icons.keyboard_arrow_down,
+                              color: colors.primary,
+                            ),
+                          ],
                         ),
                       ),
-                      child: Text(
-                        returnRequested
-                            ? 'Return Request Submitted'
-                            : 'Submit Return Request',
+                    ),
+
+                    const SizedBox(height: AppSizes.size20),
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: extensionRequested
+                            ? null
+                            : submitExtensionRequest,
+                        style: ElevatedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppSizes.size15,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppSizes.size12,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          extensionRequested
+                              ? LocalsKeys.orderRequestSubmitted.tr()
+                              : LocalsKeys.orderSubmitExtensionRequest.tr(),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: AppSizes.size30),
+            // Return Request Section
+            Text(
+              LocalsKeys.orderReturnRequest.tr(),
+              style: TextStyle(
+                fontSize: AppSizes.size20,
+                fontWeight: FontWeight.bold,
+                color: colors.onSurface,
+              ),
+            ),
+
+            const SizedBox(height: AppSizes.size12),
+
+            Card(
+              margin: EdgeInsets.zero,
+
+              child: Padding(
+                padding: const EdgeInsets.all(AppSizes.size18),
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.assignment_return_outlined,
+                      size: AppSizes.size42,
+                      color: isDark ? AppColors.gold : AppColors.secondary,
+                    ),
+
+                    const SizedBox(height: AppSizes.size12),
+
+                    Text(
+                      LocalsKeys.orderReadyToReturn.tr(),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: AppSizes.size17,
+                        fontWeight: FontWeight.bold,
+                        color: colors.onSurface,
+                      ),
+                    ),
+
+                    const SizedBox(height: AppSizes.size8),
+
+                    Text(
+                      LocalsKeys.orderSubmitReturnDescription.tr(),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: isDark ? AppColors.background : AppColors.grey2,
+                      ),
+                    ),
+
+                    const SizedBox(height: AppSizes.size18),
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        onPressed: returnRequested ? null : submitReturnRequest,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: isDark
+                              ? AppColors.gold
+                              : AppColors.secondary,
+                          side: BorderSide(
+                            color: isDark
+                                ? AppColors.gold
+                                : AppColors.secondary,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppSizes.size14,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppSizes.size12,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          returnRequested
+                              ? LocalsKeys.orderReturnRequestSubmitted.tr()
+                              : LocalsKeys.orderSubmitReturnRequest.tr(),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: AppSizes.size25),
           ],
         ),
       ),

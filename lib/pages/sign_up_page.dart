@@ -3,8 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/i18n/locals_keys.dart';
 import 'package:library_system/pages/login_page.dart';
 import 'package:library_system/pages/otp_page.dart';
+import 'package:library_system/core/resources/app_sizes.dart';
+import 'package:library_system/widgets/app_logo.dart';
+import 'package:library_system/widgets/auth_from_field.dart';
+import 'package:library_system/widgets/auth_navigation_prompt.dart';
 
 class SignUpPage extends StatelessWidget {
   SignUpPage({super.key});
@@ -17,51 +22,56 @@ class SignUpPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: Center(
         child: SingleChildScrollView(
           child: Column(
             children: [
-              SizedBox(height: 30.h),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(15.r),
-                child: Image.asset(
-                  "assets/screen.png",
-                  width: 50.w,
-                  height: 50.w,
-                ),
+              SizedBox(height: AppSizes.signupTopSpacing.h),
+              AppLogo(
+                size: AppSizes.signupLogoSize.w,
+                radius: AppSizes.signupLogoRadius.r,
               ),
-              SizedBox(height: 10.h),
+
+              SizedBox(height: AppSizes.signupSectionSpacing.h),
               Text(
-                "auth.sign_up".tr(),
+                LocalsKeys.authSignUp.tr(),
                 style: TextStyle(
-                  color: AppColors.primary,
-                  fontSize: 28.sp,
+                  color: isDark ? AppColors.background : AppColors.onSurface,
+                  fontSize: AppSizes.signupTitleFontSize.sp,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: 5.h),
+              SizedBox(height: AppSizes.signupDescriptionSpacing.h),
               Text(
-                "auth.create_account_description".tr(),
+                LocalsKeys.authCreateAccountDescription.tr(),
                 style: TextStyle(
-                  color: AppColors.grey2,
-                  fontSize: 12.sp,
+                  color: isDark ? AppColors.background : AppColors.grey2,
+                  fontSize: AppSizes.signupDescriptionFontSize.sp,
                   fontWeight: FontWeight.w400,
                 ),
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: AppSizes.signupSectionSpacing.h),
               Container(
-                margin: EdgeInsets.symmetric(horizontal: 20.w),
+                margin: EdgeInsets.symmetric(
+                  horizontal: AppSizes.signupFormHorizontalMargin.w,
+                ),
                 decoration: BoxDecoration(
-                  color: AppColors.onPrimary,
-                  border: Border.all(color: AppColors.cream, width: 1.5.w),
-                  borderRadius: BorderRadius.circular(15.r),
+                  color: isDark ? AppColors.darkSurface : AppColors.onPrimary,
+                  border: Border.all(
+                    color: isDark ? AppColors.darkOutline : AppColors.cream,
+                    width: AppSizes.signupFormBorderWidth.w,
+                  ),
+                  borderRadius: BorderRadius.circular(
+                    AppSizes.signupFormRadius.r,
+                  ),
                 ),
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 14.w,
-                    vertical: 16.h,
+                    horizontal: AppSizes.signupFormHorizontalPadding.w,
+                    vertical: AppSizes.signupFormVerticalPadding.h,
                   ),
                   child: Form(
                     key: formKey,
@@ -69,281 +79,113 @@ class SignUpPage extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          "auth.full_name".tr(),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 16.sp,
-                          ),
-                        ),
-                        SizedBox(height: 5.h),
-                        TextFormField(
+                        AuthFormField(
+                          label: LocalsKeys.authFullName.tr(),
                           controller: nameController,
+                          hintText: "e.g., Sara Al-Ahmad",
                           validator: (val) {
                             if (val == null || val.trim().isEmpty) {
-                              return "validation.enter_name".tr();
+                              return LocalsKeys.validationEnterName.tr();
                             }
                             return null;
                           },
-                          style: TextStyle(fontSize: 14.sp),
-                          decoration: InputDecoration(
-                            hintText: "e.g., Sara Al-Ahmad",
-                            fillColor: AppColors.offWhite,
-                            hintStyle: TextStyle(
-                              color: AppColors.earthy,
-                              fontSize: 14.sp,
-                            ),
-                            filled: true,
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 16.w,
-                              vertical: 14.h,
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.w,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.5.w,
-                              ),
-                            ),
-                          ),
                         ),
-
-                        SizedBox(height: 12.h),
-                        Text(
-                          "auth.email".tr(),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 16.sp,
-                          ),
-                        ),
-                        SizedBox(height: 5.h),
-                        TextFormField(
+                        SizedBox(height: AppSizes.signupFieldSpacing.h),
+                        AuthFormField(
+                          label: LocalsKeys.authEmail.tr(),
                           controller: emailController,
+                          hintText: "e.g., sara@email.com",
                           keyboardType: TextInputType.emailAddress,
                           validator: (String? value) {
                             final RegExp emailValid = RegExp(
                               r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
                             );
                             if (value == null || value.isEmpty) {
-                              return "validation.enter_email".tr();
+                              return LocalsKeys.validationEnterEmail.tr();
                             } else if (!emailValid.hasMatch(value)) {
-                              return "validation.valid_email".tr();
+                              return LocalsKeys.validationValidEmail.tr();
                             }
                             return null;
                           },
-                          style: TextStyle(fontSize: 14.sp),
-                          decoration: InputDecoration(
-                            hintText: "e.g., sara@email.com",
-                            fillColor: AppColors.offWhite,
-                            hintStyle: TextStyle(
-                              color: AppColors.earthy,
-                              fontSize: 14.sp,
-                            ),
-                            filled: true,
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 16.w,
-                              vertical: 14.h,
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.w,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.5.w,
-                              ),
-                            ),
-                          ),
                         ),
-                        SizedBox(height: 12.h),
-
-                        Text(
-                          "auth.mobile_number".tr(),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 16.sp,
-                          ),
-                        ),
-                        SizedBox(height: 5.h),
-                        TextFormField(
+                        SizedBox(height: AppSizes.signupFieldSpacing.h),
+                        AuthFormField(
+                          label: LocalsKeys.authMobileNumber.tr(),
                           controller: mobileController,
-
-                          validator: (val) {
-                            if (val == null || val.isEmpty) {
-                              return "validation.enter_mobile".tr();
-                            }
-                            if (val.length < 8) {
-                              return "validation.phone_8_digits".tr();
-                            }
-                            return null;
-                          },
-                          style: TextStyle(fontSize: 14.sp),
+                          hintText: "XXXXXXXX",
+                          prefixText: '+963 09 ',
+                          prefixStyle: TextStyle(
+                            color: AppColors.black,
+                            fontSize: AppSizes.authFieldFontSize.sp,
+                            fontWeight: FontWeight.w500,
+                          ),
                           keyboardType: TextInputType.phone,
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(8),
                           ],
-
-                          decoration: InputDecoration(
-                            prefixText: '+963 09',
-                            prefixStyle: TextStyle(
-                              color: AppColors.black,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            hintText: "XXXXXXXX",
-                            hintStyle: TextStyle(
-                              color: AppColors.earthy,
-                              fontSize: 14.sp,
-                            ),
-                            filled: true,
-                            fillColor: AppColors.offWhite,
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 16.w,
-                              vertical: 14.h,
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.w,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.5.w,
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        SizedBox(height: 12.h),
-                        Text(
-                          "auth.password".tr(),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 16.sp,
-                          ),
-                        ),
-                        SizedBox(height: 5.h),
-                        TextFormField(
-                          controller: passController,
                           validator: (val) {
                             if (val == null || val.isEmpty) {
-                              return "validation.enter_password".tr();
+                              return LocalsKeys.validationEnterMobile.tr();
+                            }
+                            if (val.length < 8) {
+                              return LocalsKeys.validationPhone8Digits.tr();
                             }
                             return null;
                           },
+                        ),
+                        SizedBox(height: AppSizes.signupFieldSpacing.h),
+                        AuthFormField(
+                          label: LocalsKeys.authPassword.tr(),
+                          controller: passController,
+                          hintText: "••••••••",
+                          obscureText: true,
                           inputFormatters: [
                             LengthLimitingTextInputFormatter(8),
                           ],
-                          style: TextStyle(fontSize: 14.sp),
-                          obscureText: true,
-                          decoration: InputDecoration(
-                            hintStyle: TextStyle(
-                              color: AppColors.earthy,
-                              fontSize: 14.sp,
-                            ),
-                            filled: true,
-                            hintText: "••••••••",
-                            fillColor: AppColors.offWhite,
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 16.w,
-                              vertical: 14.h,
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.w,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.5.w,
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        SizedBox(height: 12.h),
-                        Text(
-                          "auth.confirm_password".tr(),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 16.sp,
-                          ),
-                        ),
-                        SizedBox(height: 5.h),
-                        TextFormField(
-                          controller: passwordController,
                           validator: (val) {
                             if (val == null || val.isEmpty) {
-                              return "validation.confirm_password".tr();
+                              return LocalsKeys.validationEnterPassword.tr();
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(height: AppSizes.signupFieldSpacing.h),
+                        AuthFormField(
+                          label: LocalsKeys.authConfirmPassword.tr(),
+                          controller: passwordController,
+                          hintText: "••••••••",
+                          obscureText: true,
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(8),
+                          ],
+                          validator: (val) {
+                            if (val == null || val.isEmpty) {
+                              return LocalsKeys.validationConfirmPassword.tr();
                             }
                             if (val != passController.text) {
-                              return "validation.passwords_not_match".tr();
+                              return LocalsKeys.validationPasswordsNotMatch
+                                  .tr();
                             }
                             return null;
                           },
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(8),
-                          ],
-                          style: TextStyle(fontSize: 14.sp),
-                          obscureText: true,
-                          decoration: InputDecoration(
-                            hintStyle: TextStyle(
-                              color: AppColors.earthy,
-                              fontSize: 14.sp,
-                            ),
-                            filled: true,
-                            hintText: "••••••••",
-                            fillColor: AppColors.offWhite,
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 16.w,
-                              vertical: 14.h,
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.w,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12.r),
-                              borderSide: BorderSide(
-                                color: AppColors.putty,
-                                width: 1.5.w,
-                              ),
-                            ),
-                          ),
                         ),
 
-                        SizedBox(height: 30.h),
+                        SizedBox(height: AppSizes.signupButtonSpacing.h),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10.r),
+                              borderRadius: BorderRadius.circular(
+                                AppSizes.signupButtonRadius.r,
+                              ),
                             ),
-                            minimumSize: Size(double.infinity, 50.h),
-                            backgroundColor: AppColors.primary,
+                            minimumSize: Size(
+                              double.infinity,
+                              AppSizes.signupButtonHeight.h,
+                            ),
+                            backgroundColor: isDark
+                                ? AppColors.gold
+                                : AppColors.primary,
                           ),
                           onPressed: () {
                             if (formKey.currentState?.validate() ?? false) {
@@ -352,7 +194,7 @@ class SignUpPage extends StatelessWidget {
                                 MaterialPageRoute(
                                   builder: (context) {
                                     return OtpPage(
-                                      isReset:false,
+                                      isReset: false,
                                       //   phoneNumber:mobileController.text,
                                     );
                                   },
@@ -361,10 +203,12 @@ class SignUpPage extends StatelessWidget {
                             }
                           },
                           child: Text(
-                            "auth.create_account_continue".tr(),
+                            LocalsKeys.authCreateAccountContinue.tr(),
                             style: TextStyle(
-                              color: AppColors.onPrimary,
-                              fontSize: 15.sp,
+                              color: isDark
+                                  ? AppColors.primary
+                                  : AppColors.onPrimary,
+                              fontSize: AppSizes.signupButtonFontSize.sp,
                             ),
                           ),
                         ),
@@ -373,37 +217,22 @@ class SignUpPage extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 40.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "auth.already_have_account".tr(),
-                    style: TextStyle(fontSize: 13.sp),
-                  ),
-                  InkWell(
-                    onTap: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) {
-                            return LoginPage();
-                          },
-                        ),
-                      );
-                    },
-                    child: Text(
-                      "auth.login".tr(),
-                      style: TextStyle(
-                        color: AppColors.secondary,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13.sp,
-                      ),
+              SizedBox(height: AppSizes.signupFooterSpacing.h),
+              AuthNavigationPrompt(
+                prompt: LocalsKeys.authAlreadyHaveAccount.tr(),
+                action: LocalsKeys.authLogin.tr(),
+                onTap: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return LoginPage();
+                      },
                     ),
-                  ),
-                ],
+                  );
+                },
               ),
-              SizedBox(height: 20.h),
+              SizedBox(height: AppSizes.signupBottomSpacing.h),
             ],
           ),
         ),

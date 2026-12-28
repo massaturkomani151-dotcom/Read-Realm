@@ -1,9 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:library_system/core/resources/app_sizes.dart';
+import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/core/constants/app_assets.dart';
+import 'package:library_system/i18n/locals_keys.dart';
 import 'package:library_system/pages/login_page.dart';
 import 'package:library_system/pages/main_nav_page.dart';
 import 'package:library_system/pages/sign_up_page.dart';
+import 'package:library_system/widgets/auth_navigation_prompt.dart';
+import 'package:library_system/widgets/on_boarding_feature_card.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -15,30 +21,35 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: const Color(0xFFFCF9F2),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0F233C),
+        backgroundColor: AppColors.primary,
 
         automaticallyImplyLeading: false,
         centerTitle: true,
         title: Text(
-          "onboarding.welcome".tr(),
+          LocalsKeys.onboardingWelcome.tr(),
           style: TextStyle(
-            color: const Color(0xFFFCF9F2),
-            fontSize: 20.sp,
+            color: AppColors.background,
+            fontSize: AppSizes.onboardingWelcomeFontSize.sp,
             fontWeight: FontWeight.w500,
           ),
         ),
         actions: [
           Padding(
-            padding: EdgeInsets.only(right: 12.w),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSizes.onboardingActionRightPadding.w,
+            ),
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                side: const BorderSide(color: Colors.grey),
-                padding: EdgeInsets.symmetric(horizontal: 14.w),
-                minimumSize: Size(0, 28.h),
+                backgroundColor: AppColors.onPrimary,
+                side: const BorderSide(color: AppColors.onboardingSkipBorder),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.onboardingSkipHorizontalPadding.w,
+                ),
+                minimumSize: Size(0, AppSizes.onboardingSkipHeight.h),
               ),
               onPressed: () {
                 Navigator.pushReplacement(
@@ -47,10 +58,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 );
               },
               child: Text(
-                "common.skip".tr(),
+                LocalsKeys.commonSkip.tr(),
                 style: TextStyle(
-                  color: const Color(0xFF0F233C),
-                  fontSize: 13.sp,
+                  color: AppColors.primary,
+                  fontSize: AppSizes.onboardingSkipFontSize.sp,
                 ),
               ),
             ),
@@ -60,219 +71,153 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: 10.h),
+            SizedBox(height: AppSizes.onboardingSectionSpacing.h),
             Padding(
-              padding: EdgeInsets.all(8.r),
+              padding: EdgeInsets.all(AppSizes.onboardingOuterPadding.r),
               child: Container(
-                padding: EdgeInsets.all(14.r),
+                padding: EdgeInsets.all(AppSizes.onboardingHeroPadding.r),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0F233C),
-                  borderRadius: BorderRadius.circular(20.r),
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(
+                    AppSizes.onboardingHeroRadius.r,
+                  ),
                 ),
                 width: double.infinity,
-                height: 280.h,
+                height: AppSizes.onboardingHeroHeight.h,
                 child: Column(
                   children: [
                     Expanded(
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16.r),
+                        borderRadius: BorderRadius.circular(
+                          AppSizes.onboardingHeroImageRadius.r,
+                        ),
                         child: Image.asset(
-                          "assets/image.png",
+                          AppAssets.onboardingHeroImage,
                           width: double.infinity,
                           fit: BoxFit.cover,
                         ),
                       ),
                     ),
-                    SizedBox(height: 20.h),
-                    Row(
-                      children: [
-                        SizedBox(width: 59.h),
+                    SizedBox(height: AppSizes.onboardingHeroCaptionSpacing.h),
 
-                        Expanded(
-                          child: Text(
-                            "onboarding.luxury_reading".tr(),
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 15.sp,
-                            ),
-                          ),
+                    Center(
+                      child: Text(
+                        LocalsKeys.onboardingLuxuryReading.tr(),
+                        style: TextStyle(
+                          color: AppColors.onPrimary,
+                          fontSize: AppSizes.onboardingHeroCaptionFontSize.sp,
                         ),
-                      ],
+                      ),
                     ),
                   ],
                 ),
               ),
             ),
             Text(
-              "onboarding.title".tr(),
+              LocalsKeys.onboardingTitle.tr(),
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: const Color(0xFF0F233C),
-                fontSize: 24.sp,
+                color: colors.onSurface,
+                fontSize: AppSizes.onboardingTitleFontSize.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 10.h),
+            SizedBox(height: AppSizes.onboardingSectionSpacing.h),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSizes.onboardingDescriptionHorizontalPadding.w,
+              ),
               child: Text(
-                "onboarding.description".tr(),
+                LocalsKeys.onboardingDescription.tr(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: const Color(0xFF0F233C),
-                  fontSize: 11.sp,
+                  color: colors.onSurface,
+                  fontSize: AppSizes.onboardingDescriptionFontSize.sp,
                   fontWeight: FontWeight.w500,
                 ),
               ),
             ),
-            SizedBox(height: 10.h),
+            SizedBox(height: AppSizes.onboardingSectionSpacing.h),
             Padding(
-              padding: EdgeInsets.all(8.r),
+              padding: EdgeInsets.all(AppSizes.onboardingOuterPadding.r),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Expanded(
-                    child: Container(
-                      height: 115.h,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(
-                          width: 0.9.w,
-                          color: const Color.fromARGB(255, 199, 197, 197),
-                        ),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(8.r),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 30.w,
-                              height: 30.w,
-                              color: const Color(0xFF7F2833),
-                              child: Icon(
-                                Icons.delivery_dining_outlined,
-                                color: Colors.white,
-                                size: 20.sp,
-                              ),
-                            ),
-                            SizedBox(height: 5.h),
-                            Text(
-                              "onboarding.fast_delivery".tr(),
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            SizedBox(height: 5.h),
-                            Text(
-                              "onboarding.live_tracking".tr(),
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 10.sp,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                    child: OnboardingFeatureCard(
+                      icon: Icons.delivery_dining_outlined,
+                      iconBackgroundColor: AppColors.secondary,
+                      title: LocalsKeys.onboardingFastDelivery.tr(),
+                      subtitle: LocalsKeys.onboardingLiveTracking.tr(),
                     ),
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: AppSizes.onboardingFeatureGap.w),
                   Expanded(
-                    child: Container(
-                      height: 115.h,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(
-                          width: 0.9.w,
-                          color: const Color.fromARGB(255, 199, 197, 197),
-                        ),
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.all(8.r),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 30.w,
-                              height: 30.w,
-                              color: const Color(0xFF0F233C),
-                              child: Icon(
-                                Icons.book,
-                                color: Colors.white,
-                                size: 20.sp,
-                              ),
-                            ),
-                            SizedBox(height: 5.h),
-                            Text(
-                              "onboarding.curated_library".tr(),
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            SizedBox(height: 5.h),
-                            Text(
-                              "onboarding.diverse_books".tr(),
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 10.sp,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                    child: OnboardingFeatureCard(
+                      icon: Icons.book,
+                      iconBackgroundColor: AppColors.primary,
+                      title: LocalsKeys.onboardingCuratedLibrary.tr(),
+                      subtitle: LocalsKeys.onboardingDiverseBooks.tr(),
                     ),
                   ),
                 ],
               ),
             ),
             Padding(
-              padding: EdgeInsets.all(8.r),
+              padding: EdgeInsets.all(AppSizes.onboardingOuterPadding.r),
               child: Container(
                 width: double.infinity,
-                height: 65.h,
+                height: AppSizes.onboardingAlertHeight.h,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10.r),
-                  color: const Color(0xFFFFEEDA),
+                  borderRadius: BorderRadius.circular(
+                    AppSizes.onboardingAlertRadius.r,
+                  ),
+                  color: isDark
+                      ? AppColors.darkSurface
+                      : AppColors.onboardingAlertBackground,
                 ),
                 child: Padding(
-                  padding: EdgeInsets.all(8.r),
+                  padding: EdgeInsets.all(AppSizes.onboardingAlertPadding.r),
                   child: Row(
                     children: [
                       Container(
-                        width: 44.w,
-                        height: 44.w,
-                        color: const Color(0xFF7B5815),
+                        width: AppSizes.onboardingAlertIconSize.w,
+                        height: AppSizes.onboardingAlertIconSize.w,
+                        color: AppColors.tertiary,
                         child: Icon(
                           Icons.notifications_active_outlined,
-                          color: Colors.white,
-                          size: 22.sp,
+                          color: AppColors.onPrimary,
+                          size: AppSizes.onboardingAlertIconFontSize.sp,
                         ),
                       ),
-                      SizedBox(width: 8.w),
+                      SizedBox(width: AppSizes.onboardingAlertIconGap.w),
                       Expanded(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              "onboarding.smart_alerts".tr(),
+                              LocalsKeys.onboardingSmartAlerts.tr(),
                               style: TextStyle(
-                                color: const Color.fromARGB(255, 77, 48, 37),
-                                fontSize: 15.sp,
+                                color: isDark
+                                    ? AppColors.gold
+                                    : AppColors.onboardingAlertText,
+                                fontSize:
+                                    AppSizes.onboardingAlertTitleFontSize.sp,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            SizedBox(height: 4.h),
+                            SizedBox(
+                              height: AppSizes.onboardingAlertTextSpacing.h,
+                            ),
                             Text(
-                              "onboarding.reminders".tr(),
+                              LocalsKeys.onboardingReminders.tr(),
                               style: TextStyle(
-                                color: const Color.fromARGB(255, 77, 48, 37),
-                                fontSize: 10.sp,
+                                color: isDark
+                                    ? AppColors.background
+                                    : AppColors.onboardingAlertText,
+                                fontSize: AppSizes
+                                    .onboardingFeatureSubtitleFontSize
+                                    .sp,
                               ),
                             ),
                           ],
@@ -283,16 +228,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
             ),
-            SizedBox(height: 24.h),
+            SizedBox(height: AppSizes.onboardingActionSpacing.h),
             Padding(
-              padding: EdgeInsets.all(8.r),
+              padding: EdgeInsets.all(AppSizes.onboardingOuterPadding.r),
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.r),
+                    borderRadius: BorderRadius.circular(
+                      AppSizes.onboardingActionRadius.r,
+                    ),
                   ),
-                  minimumSize: Size(double.infinity, 50.h),
-                  backgroundColor: const Color(0xFF0F233C),
+                  minimumSize: Size(
+                    double.infinity,
+                    AppSizes.onboardingLoginButtonHeight.h,
+                  ),
+                  backgroundColor: isDark ? AppColors.gold : AppColors.primary,
                 ),
                 onPressed: () {
                   Navigator.pushReplacement(
@@ -305,42 +255,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   );
                 },
                 child: Text(
-                  "auth.login".tr(),
-                  style: TextStyle(color: Colors.white, fontSize: 16.sp),
+                  LocalsKeys.authLogin.tr(),
+                  style: TextStyle(
+                    color: isDark ? AppColors.primary : AppColors.onPrimary,
+                    fontSize: AppSizes.onboardingLoginFontSize.sp,
+                  ),
                 ),
               ),
             ),
-            SizedBox(height: 8.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "auth.dont_have_account".tr(),
-                  style: TextStyle(fontSize: 13.sp),
-                ),
-                InkWell(
-                  onTap: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return SignUpPage();
-                        },
-                      ),
-                    );
-                  },
-                  child: Text(
-                    "auth.sign_up".tr(),
-                    style: TextStyle(
-                      color: const Color(0xFF7F2833),
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13.sp,
-                    ),
+            SizedBox(height: AppSizes.onboardingSignupSpacing.h),
+            AuthNavigationPrompt(
+              prompt: LocalsKeys.authDontHaveAccount.tr(),
+              action: LocalsKeys.authSignUp.tr(),
+              onTap: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) {
+                      return SignUpPage();
+                    },
                   ),
-                ),
-              ],
+                );
+              },
             ),
-            SizedBox(height: 16.h),
+
+            SizedBox(height: AppSizes.onboardingBottomSpacing.h),
           ],
         ),
       ),

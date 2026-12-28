@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/i18n/locals_keys.dart';
 import 'package:library_system/pages/order_details_status_page.dart';
 
 import '../models/borrow_order_model.dart';
@@ -74,21 +76,19 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
         return AppColors.tertiary;
 
       default:
-        return AppColors.primary;
+        return AppColors.gold;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
-
       appBar: AppBar(
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.background,
 
-        title: const Text(
-          'My Requests',
+        title: Text(
+          LocalsKeys.navigationMyRequests.tr(),
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: AppColors.background,
@@ -103,8 +103,8 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
           unselectedLabelColor: AppColors.background.withValues(alpha: 0.7),
 
           tabs: [
-            Tab(text: 'order.active_requests'.tr()),
-            Tab(text: 'order.borrowing_archive'.tr()),
+            Tab(text: LocalsKeys.orderActiveRequests.tr()),
+            Tab(text: LocalsKeys.orderBorrowingArchive.tr()),
           ],
         ),
       ),
@@ -122,6 +122,7 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
 
   // Build orders list.
   Widget buildOrdersList(List<BorrowOrder> ordersList) {
+    final colors = Theme.of(context).colorScheme;
     if (ordersList.isEmpty) {
       return Center(
         child: Column(
@@ -129,27 +130,27 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
           children: [
             Icon(
               Icons.library_books_outlined,
-              size: 65,
+              size: AppSizes.size65,
               color: AppColors.tertiary.withValues(alpha: 0.6),
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.size16),
 
-            const Text(
-              'No Orders Found',
+            Text(
+              LocalsKeys.orderNoOrdersFound.tr(),
               style: TextStyle(
-                fontSize: 18,
+                fontSize: AppSizes.size18,
                 fontWeight: FontWeight.bold,
-                color: AppColors.primary,
+                color: AppColors.onSurface,
               ),
             ),
 
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSizes.size8),
 
-            const Text(
-              'Your borrowing requests will appear here.',
+            Text(
+              LocalsKeys.orderEmptySubtitle.tr(),
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.onSurfaceVariant),
+              style: TextStyle(color: AppColors.onSurface),
             ),
           ],
         ),
@@ -157,7 +158,7 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSizes.size16),
 
       itemCount: ordersList.length,
 
@@ -170,17 +171,12 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
 
   // Build one order card.
   Widget buildOrderCard(BorrowOrder order) {
+    final colors = Theme.of(context).colorScheme;
     return Card(
-      margin: const EdgeInsets.only(bottom: 16),
-      color: AppColors.background,
-
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: AppColors.outline),
-      ),
+      margin: const EdgeInsets.only(bottom: AppSizes.size16),
 
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSizes.size16),
 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,24 +188,24 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
 
               children: [
                 Text(
-                  'Order #${order.id}',
-                  style: const TextStyle(
-                    fontSize: 16,
+                  '${LocalsKeys.orderNumber.tr()} #${order.id}',
+                  style: TextStyle(
+                    fontSize: AppSizes.size16,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
+                    color: colors.onSurface,
                   ),
                 ),
 
                 Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
+                    horizontal: AppSizes.size10,
+                    vertical: AppSizes.size6,
                   ),
 
                   decoration: BoxDecoration(
                     color: getStatusColor(order.status).withValues(alpha: 0.12),
 
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppSizes.size20),
                   ),
 
                   child: Text(
@@ -217,75 +213,75 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
                     style: TextStyle(
                       color: getStatusColor(order.status),
                       fontWeight: FontWeight.bold,
-                      fontSize: 12,
+                      fontSize: AppSizes.size12,
                     ),
                   ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.size12),
 
             // Order date.
             Row(
               children: [
                 const Icon(
                   Icons.calendar_today,
-                  size: 16,
-                  color: AppColors.tertiary,
+                  size: AppSizes.size16,
+                  color: AppColors.primary,
                 ),
 
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSizes.size8),
 
                 Text(
-                  'Order Date: ${formatDate(order.orderDate)}',
+                  '${LocalsKeys.orderOrderDate.tr()}: ${formatDate(order.orderDate)}',
                   style: const TextStyle(
-                    color: AppColors.onSurfaceVariant,
-                    fontSize: 13,
+                    color: AppColors.onSurface,
+                    fontSize: AppSizes.size13,
                   ),
                 ),
               ],
             ),
 
-            const Divider(height: 24),
+            const Divider(height: AppSizes.size24),
 
-            const Text(
-              'Borrowed Books',
+            Text(
+              LocalsKeys.orderBorrowedBooks.tr(),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: AppColors.primary,
-                fontSize: 15,
+                color: colors.onSurface,
+                fontSize: AppSizes.size15,
               ),
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSizes.size10),
 
             // Books list.
             ...order.books.map((book) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: AppSizes.size8),
 
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.menu_book,
-                      color: AppColors.tertiary,
-                      size: 20,
+                      color: colors.primary,
+                      size: AppSizes.size20,
                     ),
 
-                    const SizedBox(width: 10),
+                    const SizedBox(width: AppSizes.size10),
 
                     Expanded(
                       child: Text(
                         book.title,
-                        style: const TextStyle(color: AppColors.onSurface),
+                        style: TextStyle(color: colors.onSurface),
                       ),
                     ),
 
                     Text(
-                      '${book.price} SYP',
-                      style: const TextStyle(
-                        color: AppColors.secondary,
+                      '${order.totalPrice} ${LocalsKeys.orderCurrency.tr()}',
+                      style: TextStyle(
+                        color: colors.primary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -294,37 +290,37 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
               );
             }),
 
-            const Divider(height: 24),
+            const Divider(height: AppSizes.size24),
 
             // Total price.
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Total Price',
+                Text(
+                  LocalsKeys.borrowTotalPrice.tr(),
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
+                    color: colors.onSurface,
                   ),
                 ),
 
                 Text(
-                  '${order.totalPrice} SYP',
-                  style: const TextStyle(
+                  '${order.totalPrice} ${LocalsKeys.orderCurrency.tr()}',
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 17,
-                    color: AppColors.secondary,
+                    fontSize: AppSizes.size17,
+                    color: colors.primary,
                   ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.size16),
 
             // View details button.
             SizedBox(
               width: double.infinity,
-              height: 45,
+              height: AppSizes.size45,
 
               child: OutlinedButton(
                 onPressed: () {
@@ -338,12 +334,12 @@ class _MyOrdersArchivePageState extends State<MyOrdersArchivePage>
                 },
 
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.primary,
-                  side: const BorderSide(color: AppColors.primary),
+                  foregroundColor: colors.primary,
+                  side: BorderSide(color: colors.primary),
                 ),
-                child: const Text(
-                  'View Details',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                child: Text(
+                  LocalsKeys.orderViewDetails.tr(),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
             ),

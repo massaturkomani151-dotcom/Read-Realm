@@ -41,7 +41,7 @@
   },
 
   "auth": {
-    "login": "Login",
+    "login": " Login",
     "login_welcome": "Welcome back to your digital library, Read Realm",
     "enter_library": "Enter the Library",
     "create_account_description": "Create your account to start borrowing books",
@@ -49,8 +49,8 @@
     "enter_verification_code": "Enter Verification Code",
     "new_password": "New Password",
     "logout": "Log Out",
-    "sign_up": "Sign Up",
-    "create_account": "Create Account",
+    "sign_up": " Sign Up",
+    "create_account": " Create Account",
     "dont_have_account": "Don't have an account?",
     "already_have_account": "Already have an account?",
     "name": "Name",
@@ -75,6 +75,7 @@
     "valid_email": "Please enter a valid email, example: email@email.com",
     "enter_mobile": "Please enter mobile number",
     "phone_8_digits": "Number must be 8 digits",
+    "enter_verification_code": "Please enter the 4-digit verification code",
     "phone_start_09": "Please enter valid phone start with 09",
     "enter_phone": "Please enter phone",
     "enter_password": "Please enter password",
@@ -145,7 +146,24 @@
     "submit_extension_request": "Submit Extension Request",
     "submit_return_request": "Submit Return Request",
     "extension_submitted": "Extension request submitted successfully.",
-    "return_submitted": "Return request submitted successfully."
+    "return_submitted": "Return request submitted successfully.",
+        "no_orders_found": "No Orders Found",
+    "empty_subtitle": "Your borrowing requests will appear here.",
+    "order_number": "Order",
+    "borrowed_books": "Borrowed Books",
+    "view_details": "View Details",
+    "currency": "SYP",
+    "borrowing_management": "Borrowing Management",
+    "extend_borrowing": "Extend Borrowing",
+    "current_return_date": "Current Return Date",
+    "new_return_date": "New Return Date",
+    "select_new_return_date_hint": "Select new return date",
+    "request_submitted": "Request Submitted",
+    "return_request": "Return Request",
+    "ready_to_return": "Ready to return your book?",
+    "submit_return_description": "Submit a return request to start the return process.",
+    "return_request_submitted": "Return Request Submitted"
+
   },
 
   "address": {

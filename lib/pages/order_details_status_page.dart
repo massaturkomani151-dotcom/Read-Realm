@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/pages/extend_return_page.dart';
 import '../models/borrow_order_model.dart';
@@ -31,7 +32,6 @@ class OrderDetailsStatusPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
 
       appBar: AppBar(
         backgroundColor: AppColors.primary,
@@ -43,20 +43,20 @@ class OrderDetailsStatusPage extends StatelessWidget {
       ),
 
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppSizes.size20),
 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Order Status
-            _buildSectionTitle('Order Status'),
+            OrderDetailSectionTitle(title: 'Order Status'),
 
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(AppSizes.size18),
               decoration: BoxDecoration(
                 color: AppColors.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppSizes.size16),
               ),
 
               child: Row(
@@ -64,17 +64,17 @@ class OrderDetailsStatusPage extends StatelessWidget {
                   const Icon(
                     Icons.local_shipping_outlined,
                     color: AppColors.primary,
-                    size: 28,
+                    size: AppSizes.size28,
                   ),
 
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSizes.size12),
 
                   Expanded(
                     child: Text(
                       order.status,
                       style: TextStyle(
                         color: getStatusColor(order.status),
-                        fontSize: 17,
+                        fontSize: AppSizes.size17,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -83,44 +83,47 @@ class OrderDetailsStatusPage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: AppSizes.size25),
 
             // Book Details
-            _buildSectionTitle('Book Details'),
+            OrderDetailSectionTitle(title: 'Book Details'),
 
             ...order.books.map(
               (book) => Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.all(12),
+                margin: const EdgeInsets.only(bottom: AppSizes.size12),
+                padding: const EdgeInsets.all(AppSizes.size12),
 
                 decoration: BoxDecoration(
                   color: AppColors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppSizes.size16),
                 ),
 
                 child: Row(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppSizes.size10),
 
                       child: Image.asset(
                         book.imageUrl,
-                        width: 75,
-                        height: 100,
+                        width: AppSizes.size75,
+                        height: AppSizes.size100,
                         fit: BoxFit.cover,
 
                         errorBuilder: (context, error, stackTrace) {
                           return Container(
-                            width: 75,
-                            height: 100,
+                            width: AppSizes.size75,
+                            height: AppSizes.size100,
                             color: AppColors.surfaceContainer,
-                            child: const Icon(Icons.menu_book, size: 35),
+                            child: const Icon(
+                              Icons.menu_book,
+                              size: AppSizes.size35,
+                            ),
                           );
                         },
                       ),
                     ),
 
-                    const SizedBox(width: 14),
+                    const SizedBox(width: AppSizes.size14),
 
                     Expanded(
                       child: Column(
@@ -130,12 +133,12 @@ class OrderDetailsStatusPage extends StatelessWidget {
                             book.title,
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
-                              fontSize: 16,
+                              fontSize: AppSizes.size16,
                               color: AppColors.onSurface,
                             ),
                           ),
 
-                          const SizedBox(height: 5),
+                          const SizedBox(height: AppSizes.size5),
 
                           Text(
                             book.author,
@@ -143,7 +146,7 @@ class OrderDetailsStatusPage extends StatelessWidget {
                               color: AppColors.onSurfaceVariant,
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: AppSizes.size8),
 
                           Text(
                             '${book.price}',
@@ -153,17 +156,17 @@ class OrderDetailsStatusPage extends StatelessWidget {
                             ),
                           ),
 
-                          const SizedBox(height: 5),
+                          const SizedBox(height: AppSizes.size5),
 
                           Text(
                             'Return Date: ${formatDate(order.returnDates[book.id]!)}',
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: AppSizes.size12,
                               color: AppColors.onSurfaceVariant,
                             ),
                           ),
 
-                          const SizedBox(height: 10),
+                          const SizedBox(height: AppSizes.size10),
 
                           // Extend / Return Button
                           SizedBox(
@@ -187,10 +190,12 @@ class OrderDetailsStatusPage extends StatelessWidget {
                                 backgroundColor: AppColors.primary,
                                 foregroundColor: AppColors.background,
                                 padding: const EdgeInsets.symmetric(
-                                  vertical: 12,
+                                  vertical: AppSizes.size12,
                                 ),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: BorderRadius.circular(
+                                    AppSizes.size10,
+                                  ),
                                 ),
                               ),
 
@@ -205,91 +210,102 @@ class OrderDetailsStatusPage extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 15),
+            const SizedBox(height: AppSizes.size15),
 
             // Delivery Address
-            _buildSectionTitle('Delivery Address'),
+            OrderDetailSectionTitle(title: 'Delivery Address'),
 
-            _buildInfoCard(
+            OrderDetailInfoCard(
               icon: Icons.location_on_outlined,
               title: 'order.delivery_address'.tr(),
               value: order.deliveryAddress,
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSizes.size20),
 
             // Payment Information
-            _buildSectionTitle('Payment Information'),
+            OrderDetailSectionTitle(title: 'Payment Information'),
 
-            _buildInfoCard(
+            OrderDetailInfoCard(
               icon: Icons.payment_outlined,
               title: 'order.payment_method'.tr(),
               value: order.paymentMethod,
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSizes.size20),
 
             // Order Date
-            _buildSectionTitle('Order Date'),
+            OrderDetailSectionTitle(title: 'Order Date'),
 
-            _buildInfoCard(
+            OrderDetailInfoCard(
               icon: Icons.calendar_today_outlined,
               title: 'order.order_date'.tr(),
               value: formatDate(order.orderDate),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSizes.size20),
 
             // Total Price
-            _buildInfoCard(
+            OrderDetailInfoCard(
               icon: Icons.receipt_long_outlined,
               title: 'borrow.total_price'.tr(),
               value: '${order.totalPrice}',
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSizes.size20),
           ],
         ),
       ),
     );
   }
+}
 
-  // Section Title
-  Widget _buildSectionTitle(String title) {
+class OrderDetailSectionTitle extends StatelessWidget {
+  final String title;
+
+  const OrderDetailSectionTitle({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-
+      padding: const EdgeInsets.only(bottom: AppSizes.size12),
       child: Text(
         title,
         style: const TextStyle(
-          fontSize: 18,
+          fontSize: AppSizes.size18,
           fontWeight: FontWeight.bold,
           color: AppColors.primary,
         ),
       ),
     );
   }
+}
 
-  // Information Card
-  Widget _buildInfoCard({
-    required IconData icon,
-    required String title,
-    required String value,
-  }) {
+class OrderDetailInfoCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String value;
+
+  const OrderDetailInfoCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
-
+      padding: const EdgeInsets.all(AppSizes.size16),
       decoration: BoxDecoration(
         color: AppColors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppSizes.size14),
       ),
       child: Row(
         children: [
-          Icon(icon, color: AppColors.secondary, size: 25),
-
-          const SizedBox(width: 12),
-
+          Icon(icon, color: AppColors.secondary, size: AppSizes.size25),
+          const SizedBox(width: AppSizes.size12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -298,12 +314,10 @@ class OrderDetailsStatusPage extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     color: AppColors.onSurfaceVariant,
-                    fontSize: 13,
+                    fontSize: AppSizes.size13,
                   ),
                 ),
-
-                const SizedBox(height: 5),
-
+                const SizedBox(height: AppSizes.size5),
                 Text(
                   value,
                   style: const TextStyle(

@@ -1,5 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
+import 'package:library_system/i18n/locals_keys.dart';
+import 'package:library_system/widgets/category_filter_chip.dart';
 
 class SubcategoriesPage extends StatefulWidget {
   final String categoryName;
@@ -58,13 +62,12 @@ class _SubcategoriesScreenState extends State<SubcategoriesPage> {
     List<String> subcategories = categories[widget.categoryName] ?? [];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
-        elevation: 0,
+        elevation: AppSizes.size0,
         iconTheme: const IconThemeData(color: AppColors.background),
         title: Text(
-          widget.categoryName,
+         "search.categories.${widget.categoryName}".tr(), 
           style: const TextStyle(
             color: AppColors.background,
             fontWeight: FontWeight.normal,
@@ -74,40 +77,27 @@ class _SubcategoriesScreenState extends State<SubcategoriesPage> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 15),
+          const SizedBox(height: AppSizes.size15),
 
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: ["All", ...subcategories].map((subcategory) {
-                return GestureDetector(
+                final String displayLabel = subcategory == "All"
+                    ? LocalsKeys.commonAll.tr() : "search.categories.$subcategory".tr();
+                return CategoryFilterChip(
+                  label: displayLabel,
+                  selected: selectedSubcategory == subcategory,
+                  margin: const EdgeInsets.only(left: AppSizes.size15),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSizes.size20,
+                    vertical: AppSizes.size10,
+                  ),
                   onTap: () {
                     setState(() {
                       selectedSubcategory = subcategory;
                     });
                   },
-                  child: Container(
-                    margin: const EdgeInsets.only(left: 15),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selectedSubcategory == subcategory
-                          ? AppColors.primary
-                          : Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      subcategory,
-                      style: TextStyle(
-                        color: selectedSubcategory == subcategory
-                            ? Colors.white
-                            : AppColors.primary,
-                        fontWeight: FontWeight.normal,
-                      ),
-                    ),
-                  ),
                 );
               }).toList(),
             ),
