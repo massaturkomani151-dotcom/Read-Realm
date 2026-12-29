@@ -221,10 +221,15 @@
     "reminders": "تذكيرات بموعد الإرجاع وتمديد بنقرة واحدة"
   },
 
-  "notifications": {
+    "notifications": {
     "notifications": "الإشعارات",
-    "no_notifications": "لا توجد إشعارات"
+    "no_notifications": "لا توجد إشعارات",
+    "no_notifications_subtitle": "ستظهر تنبيهات الاستعارة ومواعيد الإرجاع هنا.",
+    "mark_all_read": "قراءة الكل",
+    "new_notification": "إشعار جديد",
+    "just_now": "الآن"
   },
+
 
     "search": {
     "search_books": "ابحث عن الكتب...",

@@ -9,6 +9,7 @@ import 'package:library_system/pages/addresses_payment_page.dart';
 import 'package:library_system/pages/edit_profile.dart';
 import 'package:library_system/pages/login_page.dart';
 import 'package:library_system/pages/notifications_page.dart';
+import 'package:library_system/providers/auth_provider.dart';
 import 'package:library_system/widgets/app_logo.dart';
 import 'package:library_system/widgets/profile_action_button.dart';
 import 'package:provider/provider.dart';
@@ -81,12 +82,12 @@ class _ProfileScreenState extends State<ProfilePage> {
                         ),
                       ),
                       onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const NotificationsPage(),
-                          ),
-                        );
+                        // Navigator.push(
+                        //   context,
+                        //   MaterialPageRoute(
+                        //     builder: (context) => const NotificationsPage(),
+                        //   ),
+                        // );
                       },
                     ),
                   ],
@@ -276,18 +277,33 @@ class _ProfileScreenState extends State<ProfilePage> {
               ],
             ),
 
-            SizedBox(height: AppSizes.size190.h),
+            SizedBox(height: AppSizes.size250.h),
 
             SizedBox(
               width: double.infinity,
               height: AppSizes.size48.h,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => LoginPage()),
-                  );
-                },
+                onPressed: context.watch<AuthProvider>().isloading
+                    ? null
+                    : () async {
+                        final authProvider = context.read<AuthProvider>();
+                        await authProvider.logout();
+                        if (authProvider.isLoggedOut) {
+                          Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => LoginPage(),
+                            ),
+                            ((route) {
+                              return false;
+                            }),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(authProvider.message)),
+                          );
+                        }
+                      },
                 icon: Icon(
                   Icons.logout,
                   color: const Color(0xFFB71C1C),

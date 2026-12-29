@@ -15,6 +15,10 @@ import 'package:library_system/widgets/home_category_link.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
+    @override
+
+  
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -52,7 +56,21 @@ class HomePage extends StatelessWidget {
                   Row(
                     children: [
                       SizedBox(width: AppSizes.size15),
-                      Icon(Icons.notifications_none, color: colors.onSurface),
+                      IconButton(
+                        icon: Icon(
+                          Icons.notifications_none,
+                          color: colors.onSurface,
+                          size: AppSizes.size24,
+                        ),
+                        onPressed: () {
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (context) => const NotificationsPage(),
+                          //   ),
+                          // );
+                        },
+                      ),
                     ],
                   ),
                 ],

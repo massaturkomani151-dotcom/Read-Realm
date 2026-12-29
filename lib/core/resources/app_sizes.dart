@@ -168,4 +168,14 @@ class AppSizes {
   static const double size250 = 250;
 
   static const double size300 = 300;
+  static const double notificationsPadding = 16;
+  static const double notificationsCardRadius = 16;
+  static const double notificationsCardPadding = 14;
+  static const double notificationsItemSpacing = 12;
+  static const double notificationsAvatarRadius = 22;
+  static const double notificationsTitleFontSize = 15;
+  static const double notificationsBodyFontSize = 13;
+  static const double notificationsTimeFontSize = 11;
+  static const double notificationsUnreadDotSize = 8;
+  static const double notificationsEmptyIconSize = 75;
 }

@@ -4,23 +4,37 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/i18n/locals_keys.dart';
+import 'package:library_system/models/login_model.dart';
+import 'package:library_system/pages/forgot_password_page.dart';
 import 'package:library_system/pages/main_nav_page.dart';
 import 'package:library_system/pages/otp_page.dart';
 import 'package:library_system/pages/sign_up_page.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
+import 'package:library_system/providers/auth_provider.dart';
+import 'package:library_system/services/auth_service.dart';
 import 'package:library_system/widgets/app_logo.dart';
 import 'package:library_system/widgets/auth_from_field.dart';
 import 'package:library_system/widgets/auth_navigation_prompt.dart';
+import 'package:provider/provider.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
   LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
   final TextEditingController mobileController = TextEditingController();
+  AuthService authService = AuthService();
   final TextEditingController passController = TextEditingController();
+
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final authProvider = context.watch<AuthProvider>();
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       body: Center(
@@ -77,8 +91,8 @@ class LoginPage extends StatelessWidget {
                         AuthFormField(
                           label: LocalsKeys.authMobileNumber.tr(),
                           controller: mobileController,
-                          hintText: "XXXXXXXX",
-                          prefixText: "+963 09 ",
+                          hintText: "09XXXXXXXX",
+                          // prefixText: "+963 09 ",
                           prefixStyle: TextStyle(
                             color: AppColors.black,
                             fontSize: AppSizes.authFieldFontSize.sp,
@@ -87,13 +101,13 @@ class LoginPage extends StatelessWidget {
                           keyboardType: TextInputType.phone,
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,
-                            LengthLimitingTextInputFormatter(8),
+                            LengthLimitingTextInputFormatter(10),
                           ],
                           validator: (val) {
                             if (val == null || val.isEmpty) {
                               return LocalsKeys.validationEnterMobile.tr();
                             }
-                            if (val.length < 8) {
+                            if (val.length < 10) {
                               return LocalsKeys.validationPhone8Digits.tr();
                             }
                             return null;
@@ -123,7 +137,7 @@ class LoginPage extends StatelessWidget {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => OtpPage(isReset: true),
+                                  builder: (context) => ForgotPasswordPage(),
                                 ),
                               );
                             },
@@ -157,18 +171,39 @@ class LoginPage extends StatelessWidget {
                                 ? AppColors.gold
                                 : AppColors.primary,
                           ),
-                          onPressed: () {
-                            if (formKey.currentState?.validate() ?? false) {
-                              Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) {
-                                    return MainNavBarPage();
-                                  },
-                                ),
-                              );
-                            }
-                          },
+                          onPressed: authProvider.isloading
+                              ? null
+                              : () async {
+                                  if (formKey.currentState?.validate() ??
+                                      false) {
+                                    final Provider = context
+                                        .read<AuthProvider>();
+                                    await Provider.login(
+                                      loginInfo: LoginModel(
+                                        phone: mobileController.text,
+                                        password: passController.text,
+                                      ),
+                                    );
+                                    if (Provider.islogin) {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) {
+                                            return MainNavBarPage();
+                                          },
+                                        ),
+                                      );
+                                    } else {
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          content: Text(Provider.message),
+                                        ),
+                                      );
+                                    }
+                                  }
+                                },
                           child: Text(
                             LocalsKeys.authEnterLibrary.tr(),
                             style: TextStyle(

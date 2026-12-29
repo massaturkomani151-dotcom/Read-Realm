@@ -4,12 +4,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/i18n/locals_keys.dart';
+import 'package:library_system/models/sign_up_model.dart';
 import 'package:library_system/pages/login_page.dart';
 import 'package:library_system/pages/otp_page.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
+import 'package:library_system/providers/auth_provider.dart';
 import 'package:library_system/widgets/app_logo.dart';
 import 'package:library_system/widgets/auth_from_field.dart';
 import 'package:library_system/widgets/auth_navigation_prompt.dart';
+import 'package:provider/provider.dart';
 
 class SignUpPage extends StatelessWidget {
   SignUpPage({super.key});
@@ -22,6 +25,7 @@ class SignUpPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authProvider = context.watch<AuthProvider>();
     final colors = Theme.of(context).colorScheme;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
@@ -112,8 +116,8 @@ class SignUpPage extends StatelessWidget {
                         AuthFormField(
                           label: LocalsKeys.authMobileNumber.tr(),
                           controller: mobileController,
-                          hintText: "XXXXXXXX",
-                          prefixText: '+963 09 ',
+                          hintText: "09XXXXXXXX",
+
                           prefixStyle: TextStyle(
                             color: AppColors.black,
                             fontSize: AppSizes.authFieldFontSize.sp,
@@ -122,13 +126,13 @@ class SignUpPage extends StatelessWidget {
                           keyboardType: TextInputType.phone,
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,
-                            LengthLimitingTextInputFormatter(8),
+                            LengthLimitingTextInputFormatter(10),
                           ],
                           validator: (val) {
                             if (val == null || val.isEmpty) {
                               return LocalsKeys.validationEnterMobile.tr();
                             }
-                            if (val.length < 8) {
+                            if (val.length < 10) {
                               return LocalsKeys.validationPhone8Digits.tr();
                             }
                             return null;
@@ -187,21 +191,44 @@ class SignUpPage extends StatelessWidget {
                                 ? AppColors.gold
                                 : AppColors.primary,
                           ),
-                          onPressed: () {
-                            if (formKey.currentState?.validate() ?? false) {
-                              Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) {
-                                    return OtpPage(
-                                      isReset: false,
-                                      //   phoneNumber:mobileController.text,
+                          onPressed: authProvider.isloading
+                              ? null
+                              : () async {
+                                  if (formKey.currentState?.validate() ??
+                                      false) {
+                                    final Provider = context
+                                        .read<AuthProvider>();
+                                    await Provider.signUp(
+                                      signUpInfo: SignUpModel(
+                                        name: nameController.text.trim(),
+                                        email: emailController.text.trim(),
+                                        phone: mobileController.text.trim(),
+                                        password: passController.text.trim(),
+                                      ),
                                     );
-                                  },
-                                ),
-                              );
-                            }
-                          },
+                                    if (Provider.isSignedUp) {
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) {
+                                            return OtpPage(
+                                              isReset: false,
+                                               phoneNumber:mobileController.text,
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    } else {
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          content: Text(Provider.message),
+                                        ),
+                                      );
+                                    }
+                                  }
+                                },
                           child: Text(
                             LocalsKeys.authCreateAccountContinue.tr(),
                             style: TextStyle(

@@ -7,24 +7,48 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/i18n/locals_keys.dart';
+import 'package:library_system/models/reset_password_model.dart';
+import 'package:library_system/models/verify_account_model.dart';
 import 'package:library_system/pages/main_nav_page.dart';
+import 'package:library_system/providers/auth_provider.dart';
 import 'package:library_system/widgets/auth_from_field.dart';
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/otp_field_style.dart';
 import 'package:otp_text_field/style.dart';
+import 'package:provider/provider.dart';
 
-class OtpPage extends StatelessWidget {
+class OtpPage extends StatefulWidget {
+  final bool isReset;
+  final String phoneNumber;
+
+  OtpPage({super.key, this.isReset = false, this.phoneNumber = ""});
+
+  @override
+  State<OtpPage> createState() => _OtpPageState();
+}
+
+class _OtpPageState extends State<OtpPage> {
   final TextEditingController newPassController = TextEditingController();
+
   final TextEditingController mobileController = TextEditingController();
+
   final TextEditingController passwordController = TextEditingController();
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  final bool isReset;
-  OtpPage({super.key, this.isReset = false});
+  String otpCode = "";
+
+  @override
+  void initState() {
+    super.initState();
+    mobileController.text = widget.phoneNumber;
+  }
+  
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final authProvider = context.watch<AuthProvider>();
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       body: Center(
@@ -34,7 +58,7 @@ class OtpPage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (isReset)
+              if (widget.isReset)
                 Form(
                   key: formKey,
                   child: Column(
@@ -54,8 +78,8 @@ class OtpPage extends StatelessWidget {
                       AuthFormField(
                         label: LocalsKeys.authMobileNumber.tr(),
                         controller: mobileController,
-                        hintText: "XXXXXXXX",
-                        prefixText: '+963 09',
+                        hintText: "09XXXXXXXX",
+
                         prefixStyle: TextStyle(
                           color: AppColors.black,
                           fontSize: AppSizes.authFieldFontSize.sp,
@@ -64,13 +88,13 @@ class OtpPage extends StatelessWidget {
                         keyboardType: TextInputType.phone,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(8),
+                          LengthLimitingTextInputFormatter(10),
                         ],
                         validator: (val) {
                           if (val == null || val.isEmpty) {
                             return LocalsKeys.validationEnterMobile.tr();
                           }
-                          if (val.length < 8) {
+                          if (val.length < 10) {
                             return LocalsKeys.validationPhone8Digits.tr();
                           }
                           return null;
@@ -150,15 +174,11 @@ class OtpPage extends StatelessWidget {
                         ? AppColors.gold
                         : AppColors.primary,
                   ),
+                  onChanged: (pin) {
+                    otpCode = pin;
+                  },
                   onCompleted: (pin) {
-                    if (!isReset) {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => MainNavBarPage(),
-                        ),
-                      );
-                    }
+                    otpCode = pin;
                   },
                 ),
               ),
@@ -173,23 +193,64 @@ class OtpPage extends StatelessWidget {
                   backgroundColor: isDark ? AppColors.gold : AppColors.primary,
                 ),
 
-                onPressed: () {
-                  if (isReset) {
-                    if (formKey.currentState?.validate() ?? false) {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => MainNavBarPage(),
-                        ),
-                      );
-                    }
-                  } else {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => MainNavBarPage()),
-                    );
-                  }
-                },
+                onPressed: authProvider.isloading
+                    ? null
+                    : () async {
+                        if (otpCode.length < 4) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text("Please enter the 4-digit code"),
+                            ),
+                          );
+                          return;
+                        }
+                        final provider = context.read<AuthProvider>();
+                        if (widget.isReset) {
+                          if (formKey.currentState?.validate() ?? false) {
+                            await provider.resetPassword(
+                              resetInfo: ResetPasswordModel(
+                                phone: mobileController.text.trim(),
+                                code: otpCode,
+                                password: newPassController.text,
+                                password_confirmation: passwordController.text,
+                              ),
+                            );
+
+                            if (provider.isPasswordReset) {
+                              Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => MainNavBarPage(),
+                                ),
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text(provider.message)),
+                              );
+                            }
+                          }
+                        } else {
+                          await provider.verifyAccount(
+                            verifyInfo: VerifyAccountModel(
+                              phone: widget.phoneNumber,
+                              code: otpCode,
+                            ),
+                          );
+
+                          if (provider.isVerified) {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => MainNavBarPage(),
+                              ),
+                            );
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(provider.message)),
+                            );
+                          }
+                        }
+                      },
                 child: Text(
                   LocalsKeys.authVerify.tr(),
                   style: TextStyle(

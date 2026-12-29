@@ -220,10 +220,13 @@
     "smart_alerts": "Smart Alerts & Renewal",
     "reminders": "Due-date reminders & one-tap extensions"
   },
-
   "notifications": {
     "notifications": "Notifications",
-    "no_notifications": "No notifications"
+    "no_notifications": "No Notifications",
+    "no_notifications_subtitle": "Borrowing alerts and return reminders will appear here.",
+    "mark_all_read": "Mark all as read",
+    "new_notification": "New Notification",
+    "just_now": "Just now"
   },
 
    "search": {
