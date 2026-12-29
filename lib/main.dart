@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:library_system/core/constants/app_assets.dart';
@@ -15,7 +16,11 @@ late SharedPreferences storage;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  storage = await SharedPreferences.getInstance();
+  await FirebaseMessaging.instance.requestPermission();
+final fcmToken = await FirebaseMessaging.instance.getToken();
+print('FCM Token: $fcmToken');
+  // storage = await SharedPreferences.getInstance();
+  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(
     EasyLocalization(
       supportedLocales: [Locale('en'), Locale('ar')],

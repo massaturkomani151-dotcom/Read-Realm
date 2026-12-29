@@ -35,7 +35,7 @@ class AppColors {
   static const Color darkBackground = Color(0xFF0B1626);
   static const Color darkSurface = Color(0xFF13253D);
   static const Color darkOutline = Color(0xFF2A3E59);
-    static const Color logoutBackground = Color(0xFFFBE4E4);
+  static const Color logoutBackground = Color(0xFFFBE4E4);
   static const Color profileActionBackground = Color(0xFFEBE7DD);
 
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "160175916165",
+    "project_id": "library-system-51892",
+    "storage_bucket": "library-system-51892.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:160175916165:android:0631988e944a7c270e15ec",
+        "android_client_info": {
+          "package_name": "com.example.library_system"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbqYv6OQMpqcmE7tJzMxcY_4VUbcNqyqo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
