@@ -5,7 +5,6 @@ import 'package:library_system/core/constants/app_assets.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/main.dart';
-import 'package:library_system/pages/home_page.dart';
 import 'package:library_system/pages/main_nav_page.dart';
 import 'package:library_system/pages/onboarding_screen.dart';
 
@@ -28,7 +27,6 @@ class _SplashPageState extends State<SplashPage> {
             return storage.getString("token") == null
                 ? OnboardingScreen()
                 : MainNavBarPage();
-            // return storage.getString("token")==null ? OnboardingScreen() :HomePage();
           },
         ),
       );

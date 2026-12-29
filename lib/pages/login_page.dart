@@ -7,7 +7,6 @@ import 'package:library_system/i18n/locals_keys.dart';
 import 'package:library_system/models/login_model.dart';
 import 'package:library_system/pages/forgot_password_page.dart';
 import 'package:library_system/pages/main_nav_page.dart';
-import 'package:library_system/pages/otp_page.dart';
 import 'package:library_system/pages/sign_up_page.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/providers/auth_provider.dart';
