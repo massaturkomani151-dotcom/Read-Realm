@@ -26,86 +26,102 @@ class _ProfileScreenState extends State<ProfilePage> {
   final phoneController = TextEditingController(text: '0944812309');
 
   @override
+  void dispose() {
+    fullNameController.dispose();
+    phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool isAr = context.locale.languageCode == 'ar';
     final themeProvider = context.watch<ThemeProvider>();
+    final authProvider = context.watch<AuthProvider>();
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
-        toolbarHeight: AppSizes.size85.h,
-        title: Padding(
-          padding: EdgeInsets.symmetric(vertical: AppSizes.size12.h),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  AppLogo(),
-                  SizedBox(width: AppSizes.size10.w),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        LocalsKeys.profileAccount.tr(),
-                        style: TextStyle(
-                          color: isDark
-                              ? AppColors.background
-                              : AppColors.grey2,
-                          fontSize: AppSizes.size12.sp,
-                        ),
-                      ),
-                      Text(
-                        LocalsKeys.appName.tr(),
-                        style: TextStyle(
-                          color: colors.onSurface,
-                          fontWeight: FontWeight.bold,
-                          fontSize: AppSizes.size15.sp,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              Padding(
-                padding: const EdgeInsets.all(5),
-                child: Row(
+        toolbarHeight: AppSizes.size80.h,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                const AppLogo(),
+                SizedBox(width: AppSizes.size10.w),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    IconButton(
-                      icon: Badge(
-                        smallSize: AppSizes.size8.r,
-                        child: Icon(
-                          Icons.notifications_none,
-                          color: colors.onSurface,
-                          size: AppSizes.size24.sp,
-                        ),
+                    Text(
+                      LocalsKeys.profileAccount.tr(),
+                      style: TextStyle(
+                        color: isDark ? AppColors.cream : AppColors.grey2,
+                        fontSize: AppSizes.size12.sp,
                       ),
-                      onPressed: () {
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(
-                        //     builder: (context) => const NotificationsPage(),
-                        //   ),
-                        // );
-                      },
+                    ),
+                    Text(
+                      LocalsKeys.appName.tr(),
+                      style: TextStyle(
+                        color: colors.onSurface,
+                        fontWeight: FontWeight.bold,
+                        fontSize: AppSizes.size16.sp,
+                      ),
                     ),
                   ],
                 ),
+              ],
+            ),
+            Container(
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkSurface : AppColors.whiteSurface,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: isDark ? AppColors.darkOutline : AppColors.cream,
+                ),
               ),
-            ],
-          ),
+              child: IconButton(
+                icon: Badge(
+                  smallSize: AppSizes.size8.r,
+                  child: Icon(
+                    Icons.notifications_none_rounded,
+                    color: colors.onSurface,
+                    size: AppSizes.size22.sp,
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return NotificationsPage();
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
         ),
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(AppSizes.size12.r),
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSizes.size16.w,
+          vertical: AppSizes.size8.h,
+        ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
               padding: EdgeInsets.all(AppSizes.size16.r),
               decoration: BoxDecoration(
-                color: isDark ? AppColors.darkSurface : AppColors.onPrimary,
+                color: isDark ? AppColors.darkSurface : AppColors.whiteSurface,
                 borderRadius: BorderRadius.circular(AppSizes.size16.r),
+                border: Border.all(
+                  color: isDark ? AppColors.darkOutline : AppColors.cream,
+                ),
               ),
               child: Column(
                 children: [
@@ -130,29 +146,30 @@ class _ProfileScreenState extends State<ProfilePage> {
                         ),
                       ),
                       SizedBox(width: AppSizes.size14.w),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            fullNameController.text,
-                            style: TextStyle(
-                              fontSize: AppSizes.size18.sp,
-                              fontWeight: FontWeight.bold,
-
-                              color: colors.onSurface,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              fullNameController.text,
+                              style: TextStyle(
+                                fontSize: AppSizes.size18.sp,
+                                fontWeight: FontWeight.bold,
+                                color: colors.onSurface,
+                              ),
                             ),
-                          ),
-                          SizedBox(height: AppSizes.size4.h),
-                          Text(
-                            phoneController.text,
-                            style: TextStyle(
-                              color: isDark
-                                  ? AppColors.background
-                                  : AppColors.grey2,
-                              fontSize: AppSizes.size14.sp,
+                            SizedBox(height: AppSizes.size4.h),
+                            Text(
+                              phoneController.text,
+                              style: TextStyle(
+                                color: isDark
+                                    ? AppColors.cream
+                                    : AppColors.grey2,
+                                fontSize: AppSizes.size13.sp,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -167,12 +184,10 @@ class _ProfileScreenState extends State<ProfilePage> {
                               MaterialPageRoute(
                                 builder: (context) => EditProfile(
                                   firstNameController: fullNameController,
-
                                   phoneController: phoneController,
                                 ),
                               ),
-                            );
-                            //.then((_) => setState(() {}));
+                            ).then((_) => setState(() {}));
                           },
                           icon: Icons.edit_outlined,
                           label: LocalsKeys.profileEditProfile.tr(),
@@ -190,7 +205,7 @@ class _ProfileScreenState extends State<ProfilePage> {
                               ),
                             );
                           },
-                          icon: Icons.credit_card,
+                          icon: Icons.credit_card_outlined,
                           label: LocalsKeys.profileAddressesPayment.tr(),
                           labelFontSize: AppSizes.size11,
                         ),
@@ -200,103 +215,171 @@ class _ProfileScreenState extends State<ProfilePage> {
                 ],
               ),
             ),
-            SizedBox(height: AppSizes.size16.h),
-            Container(
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkSurface : AppColors.onPrimary,
-                border: isDark
-                    ? Border.all(color: AppColors.darkOutline)
-                    : null,
+            SizedBox(height: AppSizes.size20.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: AppSizes.size4.w),
+              child: Text(
+                isAr ? 'إعدادات التطبيق' : 'App Preferences',
+                style: TextStyle(
+                  fontSize: AppSizes.size13.sp,
+                  fontWeight: FontWeight.bold,
+                  color: isDark ? AppColors.cream : AppColors.earthy,
+                ),
               ),
             ),
-            Column(
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.language,
-                      color: isDark ? AppColors.gold : AppColors.primary,
-                      size: AppSizes.size22.sp,
-                    ),
-                    SizedBox(width: AppSizes.size10.w),
-                    Text(
-                      context.locale.languageCode == 'ar' ? 'عربي' : 'English',
-                      style: TextStyle(
-                        color: colors.onSurface,
-                        fontWeight: FontWeight.w600,
-                        fontSize: AppSizes.size14.sp,
-                      ),
-                    ),
-                    Spacer(),
-                    Switch(
-                      value: context.locale.languageCode == 'en',
-                      activeTrackColor: isDark
-                          ? AppColors.gold
-                          : AppColors.primary,
-                      inactiveThumbColor: AppColors.onPrimary,
-                      inactiveTrackColor: AppColors.outline,
-                      onChanged: (value) {
-                        if (context.locale.languageCode == 'en') {
-                          context.setLocale(Locale('ar'));
-                        } else {
-                          context.setLocale(Locale('en'));
-                        }
-                      },
-                    ),
-                  ],
-                ),
-
-                Divider(
+            SizedBox(height: AppSizes.size8.h),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSizes.size16.w,
+                vertical: AppSizes.size8.h,
+              ),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkSurface : AppColors.whiteSurface,
+                borderRadius: BorderRadius.circular(AppSizes.size16.r),
+                border: Border.all(
                   color: isDark ? AppColors.darkOutline : AppColors.cream,
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Icon(
-                      themeProvider.isDarkTheme
-                          ? Icons.dark_mode_rounded
-                          : Icons.light_mode_rounded,
-                      color: isDark ? AppColors.gold : AppColors.primary,
-                      size: AppSizes.size22.sp,
-                    ),
-                    // SizedBox(width: AppSizes.size250.w),
-                    Switch(
-                      value: themeProvider.isDarkTheme,
-                      activeThumbColor: AppColors.onPrimary,
-                      activeTrackColor: isDark
-                          ? AppColors.gold
-                          : AppColors.primary,
-                      inactiveThumbColor: AppColors.onPrimary,
-                      inactiveTrackColor: AppColors.outline,
-                      onChanged: (value) {
-                        context.read<ThemeProvider>().toggleTheme();
-                      },
-                    ),
-                  ],
-                ),
-              ],
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(AppSizes.size8.r),
+                        decoration: BoxDecoration(
+                          color: (isDark ? AppColors.gold : AppColors.primary)
+                              .withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(
+                            AppSizes.size10.r,
+                          ),
+                        ),
+                        child: Icon(
+                          Icons.language_rounded,
+                          color: isDark ? AppColors.gold : AppColors.primary,
+                          size: AppSizes.size20.sp,
+                        ),
+                      ),
+                      SizedBox(width: AppSizes.size12.w),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            isAr ? 'لغة التطبيق' : 'App Language',
+                            style: TextStyle(
+                              color: colors.onSurface,
+                              fontWeight: FontWeight.w600,
+                              fontSize: AppSizes.size14.sp,
+                            ),
+                          ),
+                          Text(
+                            isAr ? 'العربية' : 'English',
+                            style: TextStyle(
+                              color: isDark ? AppColors.cream : AppColors.grey2,
+                              fontSize: AppSizes.size12.sp,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Switch(
+                        value: !isAr,
+                        activeThumbColor: AppColors.onPrimary,
+                        activeTrackColor: isDark
+                            ? AppColors.gold
+                            : AppColors.primary,
+                        inactiveThumbColor: AppColors.onPrimary,
+                        inactiveTrackColor: AppColors.outline,
+                        onChanged: (value) {
+                          if (isAr) {
+                            context.setLocale(const Locale('en'));
+                          } else {
+                            context.setLocale(const Locale('ar'));
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                  Divider(
+                    color: isDark ? AppColors.darkOutline : AppColors.cream,
+                    height: AppSizes.size16.h,
+                  ),
+                  Row(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(AppSizes.size8.r),
+                        decoration: BoxDecoration(
+                          color: (isDark ? AppColors.gold : AppColors.primary)
+                              .withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(
+                            AppSizes.size10.r,
+                          ),
+                        ),
+                        child: Icon(
+                          themeProvider.isDarkTheme
+                              ? Icons.dark_mode_rounded
+                              : Icons.light_mode_rounded,
+                          color: isDark ? AppColors.gold : AppColors.primary,
+                          size: AppSizes.size20.sp,
+                        ),
+                      ),
+                      SizedBox(width: AppSizes.size12.w),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            isAr ? 'المظهر' : 'Appearance',
+                            style: TextStyle(
+                              color: colors.onSurface,
+                              fontWeight: FontWeight.w600,
+                              fontSize: AppSizes.size14.sp,
+                            ),
+                          ),
+                          Text(
+                            themeProvider.isDarkTheme
+                                ? (isAr ? 'الوضع الليلي' : 'Dark Mode')
+                                : (isAr ? 'الوضع النهاري' : 'Light Mode'),
+                            style: TextStyle(
+                              color: isDark ? AppColors.cream : AppColors.grey2,
+                              fontSize: AppSizes.size12.sp,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Switch(
+                        value: themeProvider.isDarkTheme,
+                        activeThumbColor: AppColors.onPrimary,
+                        activeTrackColor: isDark
+                            ? AppColors.gold
+                            : AppColors.primary,
+                        inactiveThumbColor: AppColors.onPrimary,
+                        inactiveTrackColor: AppColors.outline,
+                        onChanged: (value) {
+                          themeProvider.toggleTheme();
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-
-            SizedBox(height: AppSizes.size250.h),
-
+            const Spacer(),
             SizedBox(
               width: double.infinity,
               height: AppSizes.size48.h,
               child: ElevatedButton.icon(
-                onPressed: context.watch<AuthProvider>().isloading
+                onPressed: authProvider.isloading
                     ? null
                     : () async {
-                        final authProvider = context.read<AuthProvider>();
                         await authProvider.logout();
+                        if (!context.mounted) return;
                         if (authProvider.isLoggedOut) {
                           Navigator.pushAndRemoveUntil(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => LoginPage(),
+                              builder: (context) => const LoginPage(),
                             ),
-                            ((route) {
-                              return false;
-                            }),
+                            (route) => false,
                           );
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -304,15 +387,24 @@ class _ProfileScreenState extends State<ProfilePage> {
                           );
                         }
                       },
-                icon: Icon(
-                  Icons.logout,
-                  color: const Color(0xFFB71C1C),
-                  size: AppSizes.size20.sp,
-                ),
+                icon: authProvider.isloading
+                    ? SizedBox(
+                        width: AppSizes.size18.w,
+                        height: AppSizes.size18.w,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppColors.error,
+                        ),
+                      )
+                    : Icon(
+                        Icons.logout_rounded,
+                        color: AppColors.error,
+                        size: AppSizes.size20.sp,
+                      ),
                 label: Text(
                   LocalsKeys.authLogout.tr(),
                   style: TextStyle(
-                    color: const Color(0xFFB71C1C),
+                    color: AppColors.error,
                     fontWeight: FontWeight.bold,
                     fontSize: AppSizes.size14.sp,
                   ),
@@ -324,10 +416,12 @@ class _ProfileScreenState extends State<ProfilePage> {
                   elevation: AppSizes.size0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppSizes.size12.r),
+                    side: BorderSide(color: AppColors.error.withOpacity(0.2)),
                   ),
                 ),
               ),
             ),
+            SizedBox(height: 95.h),
           ],
         ),
       ),

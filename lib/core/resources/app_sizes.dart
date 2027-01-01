@@ -166,6 +166,7 @@ class AppSizes {
   static const double size190 = 190;
   static const double size200 = 200;
   static const double size250 = 250;
+  static const double size280 = 280;
 
   static const double size300 = 300;
   static const double notificationsPadding = 16;

@@ -1,27 +1,28 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:library_system/core/constants/app_assets.dart';
 import 'package:library_system/core/providers/theme_provider.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_theme.dart';
+import 'package:library_system/firebase_options.dart';
 import 'package:library_system/pages/splash_page.dart';
 import 'package:library_system/providers/auth_provider.dart';
 import 'package:library_system/providers/profile_provider.dart';
-
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 late SharedPreferences storage;
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+ WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  //await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   storage = await SharedPreferences.getInstance();
- // final pushNotificationService = PushNotificationService();
-  //await pushNotificationService.initialize();
+//  final pushNotificationService = PushNotificationService();
+//   await pushNotificationService.initialize();
 
   runApp(
     EasyLocalization(

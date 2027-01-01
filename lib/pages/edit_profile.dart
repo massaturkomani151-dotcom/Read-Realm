@@ -7,14 +7,12 @@ import 'package:library_system/i18n/locals_keys.dart';
 import 'package:library_system/widgets/profile_edit_field.dart';
 
 class EditProfile extends StatelessWidget {
-  TextEditingController firstNameController = TextEditingController();
+  final TextEditingController firstNameController;
+  final TextEditingController phoneController;
 
-  TextEditingController phoneController = TextEditingController();
-
-  EditProfile({
+  const EditProfile({
     super.key,
     required this.firstNameController,
-
     required this.phoneController,
   });
 
@@ -22,12 +20,13 @@ class EditProfile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         centerTitle: true,
         leading: Padding(
-          padding: EdgeInsets.only(left: AppSizes.size12.w),
+          padding: EdgeInsetsDirectional.only(start: AppSizes.size12.w),
           child: CircleAvatar(
             backgroundColor: isDark
                 ? AppColors.darkSurface
@@ -56,27 +55,21 @@ class EditProfile extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.all(AppSizes.size20.r),
           decoration: BoxDecoration(
-            color: isDark ? AppColors.darkSurface : AppColors.onPrimary,
+            color: isDark ? AppColors.darkSurface : AppColors.whiteSurface,
             borderRadius: BorderRadius.circular(AppSizes.size20.r),
-            border: isDark ? Border.all(color: AppColors.darkOutline) : null,
+            border: Border.all(
+              color: isDark ? AppColors.darkOutline : AppColors.cream,
+            ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: ProfileEditField(
-                      label: LocalsKeys.authFirstName.tr(),
-                      controller: firstNameController,
-                    ),
-                  ),
-                  SizedBox(width: AppSizes.size12.w),
-                ],
+              ProfileEditField(
+                label: LocalsKeys.authFullName.tr(),
+                controller: firstNameController,
               ),
               SizedBox(height: AppSizes.size16.h),
-
               ProfileEditField(
                 label: LocalsKeys.authMobileNumber.tr(),
                 controller: phoneController,
@@ -85,21 +78,18 @@ class EditProfile extends StatelessWidget {
                 counterText: '',
               ),
               SizedBox(height: AppSizes.size24.h),
-
               SizedBox(
                 width: double.infinity,
                 height: AppSizes.size50.h,
                 child: ElevatedButton(
                   onPressed: () {
-                    if (firstNameController.text.isEmpty) {
+                    if (firstNameController.text.trim().isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(
-                            LocalsKeys.validationEnterFirstName.tr(),
-                          ),
+                          content: Text(LocalsKeys.validationEnterName.tr()),
                         ),
                       );
-                    } else if (phoneController.text.isEmpty) {
+                    } else if (phoneController.text.trim().isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(LocalsKeys.validationEnterPhone.tr()),
@@ -109,6 +99,12 @@ class EditProfile extends StatelessWidget {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(LocalsKeys.validationPhoneStart09.tr()),
+                        ),
+                      );
+                    } else if (phoneController.text.length < 10) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(LocalsKeys.validationPhone8Digits.tr()),
                         ),
                       );
                     } else {

@@ -65,7 +65,13 @@
     "enter_new_password": "Enter New Password",
     "otp": "OTP",
     "verify": "Verify",
-    "send_otp": "Send OTP"
+    "send_otp": "Send OTP",
+        "code_sent_to": "Verification code sent to",
+    "code_expires_in": "Code expires in",
+    "code_expired": "Code expired, please resend",
+        "resend_code": "Resend Code"
+
+
   },
 
   "validation": {
@@ -208,18 +214,18 @@
     "addresses_payment": "Addresses & Payment"
   },
 
-  "onboarding": {
-    "welcome": "Welcome to Read Realm",
-    "luxury_reading": "A world of luxury reading in your hands",
-    "title": "Elevated Reading & Borrowing",
-    "description": "Borrow your favorites in one tap and track delivery right to your door",
-    "fast_delivery": "Fast Delivery",
-    "live_tracking": "Live order tracking",
-    "curated_library": "Curated Library",
-    "diverse_books": "Diverse books & tech",
-    "smart_alerts": "Smart Alerts & Renewal",
-    "reminders": "Due-date reminders & one-tap extensions"
+    "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "get_started": "Get Started",
+    "step_1": "01 • Curated Print Library",
+    "title_1": "Discover Print Books You Love",
+    "desc_1": "Browse programming, science, literature, and history titles ready to borrow from our Damascus collection.",
+    "step_2": "02 • Simple & Flexible",
+    "title_2": "Pick Your Own Return Date",
+    "desc_2": "Add multiple books to your borrowing cart, set your preferred return schedule, and receive gentle reminders before due dates."
   },
+
   "notifications": {
     "notifications": "Notifications",
     "no_notifications": "No Notifications",

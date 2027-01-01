@@ -305,4 +305,17 @@ class LocalsKeys {
       'order.return_request_submitted';
 
   static get paymentNoBooks => null;
+    static const String onboardingNext = "onboarding.next";
+  static const String onboardingGetStarted = "onboarding.get_started";
+  static const String onboardingStep1 = "onboarding.step_1";
+  static const String onboardingTitle1 = "onboarding.title_1";
+  static const String onboardingDesc1 = "onboarding.desc_1";
+  static const String onboardingStep2 = "onboarding.step_2";
+  static const String onboardingTitle2 = "onboarding.title_2";
+  static const String onboardingDesc2 = "onboarding.desc_2";
+  static const String authCodeSentTo = "auth.code_sent_to";
+  static const String authCodeExpiresIn = "auth.code_expires_in";
+  static const String authCodeExpired = "auth.code_expired";
+  static const String authResendCode = "auth.resend_code";
+
 }

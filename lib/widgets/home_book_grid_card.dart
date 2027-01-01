@@ -29,7 +29,7 @@ class HomeBookGridCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: isDark ? AppColors.darkSurface : AppColors.onPrimary,
+          color: isDark ? AppColors.darkSurface : AppColors.whiteSurface,
           borderRadius: BorderRadius.circular(AppSizes.size20),
           border: isDark ? Border.all(color: AppColors.darkOutline) : null,
           boxShadow: [
@@ -79,7 +79,7 @@ class HomeBookGridCard extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: isDark
                                 ? AppColors.darkSurface
-                                : AppColors.onPrimary,
+                                : AppColors.whiteSurface,
                             shape: BoxShape.circle,
                           ),
                           child: IconButton(

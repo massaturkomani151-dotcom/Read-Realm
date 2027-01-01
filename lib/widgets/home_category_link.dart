@@ -1,9 +1,6 @@
-
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
-import 'package:library_system/models/favorites_store.dart';
 
 class HomeCategoryLink extends StatelessWidget {
   final String label;
@@ -13,7 +10,7 @@ class HomeCategoryLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-final colors = Theme.of(context).colorScheme;
+    final colors = Theme.of(context).colorScheme;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return InkWell(
       onTap: onTap,
@@ -23,9 +20,19 @@ final colors = Theme.of(context).colorScheme;
           vertical: AppSizes.size10,
         ),
         decoration: BoxDecoration(
-  color: isDark ? AppColors.darkSurface : AppColors.onPrimary, 
-   borderRadius: BorderRadius.circular(AppSizes.size20),          ),
-        child: Text(label, style: TextStyle(color: colors.onSurface),),
+          color: isDark ? AppColors.darkSurface : AppColors.background,
+          borderRadius: BorderRadius.circular(AppSizes.size20),
+          border: isDark
+              ? Border.all(color: AppColors.darkOutline)
+              : Border.all(color: AppColors.border),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: colors.onSurface,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
       ),
     );
   }

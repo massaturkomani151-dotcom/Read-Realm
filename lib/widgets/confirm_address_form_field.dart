@@ -29,7 +29,7 @@ class ConfirmAddressFormField extends StatelessWidget {
       child: TextFormField(
         controller: controller,
         keyboardType: keyboardType,
-         style: TextStyle(color: colors.onSurface), 
+        style: TextStyle(color: colors.onSurface),
         inputFormatters: (label == 'Full Name' || label == 'City')
             ? [
                 FilteringTextInputFormatter.allow(
@@ -39,14 +39,21 @@ class ConfirmAddressFormField extends StatelessWidget {
             : null,
         decoration: InputDecoration(
           labelText: label,
-          prefixIcon: Icon(icon),
+          prefixIcon: Icon(icon, color: AppColors.earthy),
           filled: true,
+          fillColor: AppColors.whiteSurface,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(AppSizes.size12),
+            borderSide: const BorderSide(color: AppColors.border, width: 1),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppSizes.size12),
+            borderSide: const BorderSide(color: AppColors.border, width: 1),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(AppSizes.size12),
             borderSide: const BorderSide(
+              color: AppColors.primary,
               width: AppSizes.size1_5,
             ),
           ),
@@ -54,7 +61,8 @@ class ConfirmAddressFormField extends StatelessWidget {
         validator: required
             ? (value) {
                 if (value == null || value.trim().isEmpty) {
-return '${LocalsKeys.addressRequiredFields.tr()} ($label)';                }
+                  return '${LocalsKeys.addressRequiredFields.tr()} ($label)';
+                }
 
                 return null;
               }

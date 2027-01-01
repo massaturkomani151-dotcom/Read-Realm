@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:library_system/core/constants/app_assets.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
+import 'package:library_system/core/services/push_notifications_service.dart';
 import 'package:library_system/core/theme/app_colors.dart';
 import 'package:library_system/main.dart';
 import 'package:library_system/pages/main_nav_page.dart';
-import 'package:library_system/pages/onboarding_screen.dart';
+import 'package:library_system/pages/notifications_page.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -20,110 +21,90 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     super.initState();
     Future.delayed(AppSizes.splashDuration, () {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) {
-            return storage.getString("token") == null
-                ? OnboardingScreen()
-                : MainNavBarPage();
-          },
-        ),
-      );
+      if (!mounted) return;
+      print("SAVED TOKEN: ${storage.getString("token")}");
+
+      if (PushNotificationService.pendingInitialMessage != null) {
+        final msg = PushNotificationService.pendingInitialMessage!;
+        PushNotificationService.pendingInitialMessage = null;
+
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => NotificationsPage(message: msg),
+          ),
+        );
+      } else {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const MainNavBarPage(),
+          ),
+        );
+      }
     });
   }
 
+            // return storage.getString("token") == null
+            //     ? OnboardingFirstPage()
+            //     : MainNavBarPage();
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.primary,
-      body: Center(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.horizontalPadding.w,
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: AppSizes.logoSize.w,
-                height: AppSizes.logoSize.w,
-                padding: EdgeInsets.all(AppSizes.logoPadding.r),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(AppSizes.logoRadius.r),
-                  border: Border.all(
-                    width: AppSizes.logoBorderWidth.w,
-                    color: AppColors.border,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(AppAssets.splashBooks, fit: BoxFit.cover),
+          Container(color: AppColors.primary.withOpacity(0.72)),
+          Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSizes.horizontalPadding.w,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.menu_book_outlined,
+                    size: 82.sp,
+                    color: AppColors.offWhite,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      blurRadius: AppSizes.logoShadowBlur.r,
-                      offset: Offset(0, AppSizes.logoShadowOffsetY.h),
+                  SizedBox(height: AppSizes.size18.h),
+                  Text(
+                    "app_name".tr(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppColors.offWhite,
+                      fontSize: 34.sp,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 2,
                     ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(
-                    AppSizes.logoImageRadius.r,
                   ),
-                  child: Image.asset(AppAssets.logo, fit: BoxFit.cover),
-                ),
-              ),
-              SizedBox(height: AppSizes.logoTitleSpacing.h),
-              Text(
-                "app_name".tr(),
-                style: TextStyle(
-                  color: AppColors.background,
-                  fontSize: AppSizes.appNameFontSize.sp,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: AppSizes.appNameLetterSpacing,
-                ),
-              ),
-              SizedBox(height: AppSizes.textSpacing.h),
-              Container(
-                width: AppSizes.underlineWidth.w,
-                height: AppSizes.underlineHeight.h,
-                decoration: BoxDecoration(
-                  color: AppColors.border,
-                  borderRadius: BorderRadius.circular(
-                    AppSizes.underlineRadius.r,
+                  SizedBox(height: AppSizes.size12.h),
+                  Text(
+                    "app_rent_tagline".tr(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: AppColors.offWhite,
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.4,
+                    ),
                   ),
-                ),
+                  SizedBox(height: AppSizes.progressSpacing.h),
+                  SizedBox(
+                    width: AppSizes.progressSize.w,
+                    height: AppSizes.progressSize.w,
+                    child: CircularProgressIndicator(
+                      color: AppColors.background,
+                      strokeWidth: AppSizes.progressStrokeWidth.w,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(height: AppSizes.textSpacing.h),
-              Text(
-                "app_tagline".tr(),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: AppColors.white1,
-                  fontSize: AppSizes.taglineFontSize.sp,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              SizedBox(height: AppSizes.rentTaglineSpacing.h),
-              Text(
-                "app_rent_tagline".tr(),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: AppColors.grey,
-                  fontSize: AppSizes.rentTaglineFontSize.sp,
-                ),
-              ),
-
-              SizedBox(height: AppSizes.progressSpacing.h),
-              SizedBox(
-                width: AppSizes.progressSize.w,
-                height: AppSizes.progressSize.w,
-                child: CircularProgressIndicator(
-                  color: AppColors.gold,
-                  strokeWidth: AppSizes.progressStrokeWidth.w,
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

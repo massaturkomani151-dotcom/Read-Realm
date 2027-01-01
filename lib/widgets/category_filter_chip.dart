@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
 import 'package:library_system/core/theme/app_colors.dart';
@@ -24,11 +23,13 @@ class CategoryFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-     final Color bgColor = selected
-        ? (isDark ? AppColors.gold : AppColors.primary) : (isDark ? AppColors.darkSurface : AppColors.onPrimary); 
-final Color textColor = selected
-        ? (isDark ? AppColors.primary : AppColors.onPrimary) : (isDark ? AppColors.background : AppColors.primary); 
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color bgColor = selected
+        ? (isDark ? AppColors.gold : AppColors.primary)
+        : (isDark ? AppColors.darkSurface : AppColors.background);
+    final Color textColor = selected
+        ? (isDark ? AppColors.primary : AppColors.onPrimary)
+        : (isDark ? AppColors.background : AppColors.primary);
 
     return InkWell(
       onTap: onTap,
@@ -36,18 +37,17 @@ final Color textColor = selected
         margin: margin,
         padding: padding,
         decoration: BoxDecoration(
-          color:bgColor,
+          color: bgColor,
           borderRadius: BorderRadius.circular(AppSizes.size20),
-           border: isDark && !selected
-              ? Border.all(color: AppColors.darkOutline) 
+          border: !selected
+              ? Border.all(
+                  color: isDark ? AppColors.darkOutline : AppColors.border,
+                )
               : null,
         ),
         child: Text(
           label,
-          style: TextStyle(
-            color:textColor,
-            fontWeight: FontWeight.normal,
-          ),
+          style: TextStyle(color: textColor, fontWeight: FontWeight.normal),
         ),
       ),
     );

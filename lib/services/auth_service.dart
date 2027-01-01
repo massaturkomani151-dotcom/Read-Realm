@@ -101,6 +101,7 @@ class AuthService {
       );
       print(response.data);
       if (response.statusCode == 200) {
+        await storage.setString("token", response.data["token"]);
         return true;
       } else {
         return false;
@@ -123,9 +124,11 @@ class AuthService {
           },
         ),
       );
-      print(response.data);
+      //print(response.data);
       if (response.statusCode == 200) {
-        await storage.setString("token", response.data["token"]);
+                    await storage.setString("token", response.data["token"]);
+
+      //  print("OTP TOKEN: $token");
         return true;
       } else {
         return false;

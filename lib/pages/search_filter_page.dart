@@ -63,8 +63,8 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
 
   @override
   Widget build(BuildContext context) {
-     final colors = Theme.of(context).colorScheme;
-     final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = Theme.of(context).colorScheme;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
     List<String> categoryOptions = selectedCategoryType == "Main Category"
         ? ["All", ...categories.keys]
         : ["All", ...categories.values.expand((items) => items).toList()];
@@ -75,7 +75,7 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
         elevation: AppSizes.size0,
         iconTheme: const IconThemeData(color: AppColors.background),
         title: Text(
-         LocalsKeys.searchFilter.tr(),
+          LocalsKeys.searchFilter.tr(),
           style: TextStyle(
             color: AppColors.background,
             fontWeight: FontWeight.bold,
@@ -92,11 +92,13 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
               Container(
                 height: AppSizes.size50,
                 decoration: BoxDecoration(
-                color: isDark ? AppColors.darkSurface : AppColors.onPrimary,
+                  color: isDark
+                      ? AppColors.darkSurface
+                      : AppColors.whiteSurface,
                   borderRadius: BorderRadius.circular(AppSizes.size12),
                 ),
                 child: TextField(
-                   style: TextStyle(color: colors.onSurface),
+                  style: TextStyle(color: colors.onSurface),
                   onChanged: (value) {
                     setState(() {
                       searchText = value;
@@ -108,34 +110,41 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
                         : selectedSearchType == "Author"
                         ? LocalsKeys.searchByAuthor.tr()
                         : LocalsKeys.searchByCategory.tr(),
-                        hintStyle: TextStyle(
-                    color: isDark ? AppColors.background : AppColors.grey2,),
-                    prefixIcon: Icon(Icons.search,color:isDark?AppColors.onPrimary:AppColors.primary,),
+                    hintStyle: TextStyle(
+                      color: isDark ? AppColors.background : AppColors.grey2,
+                    ),
+                    prefixIcon: Icon(
+                      Icons.search,
+                      color: isDark ? AppColors.onPrimary : AppColors.primary,
+                    ),
                     border: InputBorder.none,
                   ),
                 ),
               ),
-        
+
               const SizedBox(height: AppSizes.size25),
-        
+
               Text(
-               LocalsKeys.searchBy.tr(),
+                LocalsKeys.searchBy.tr(),
                 style: TextStyle(
                   fontSize: AppSizes.size18,
                   fontWeight: FontWeight.bold,
-                 color: colors.onSurface, 
+                  color: colors.onSurface,
                 ),
               ),
-        
+
               const SizedBox(height: AppSizes.size12),
-        
+
               Wrap(
                 spacing: AppSizes.size10,
                 runSpacing: AppSizes.size10,
                 children:
                     [
-                      {"value": "Book Title", "label":  LocalsKeys.searchBookTitle},
-                      {"value": "Author", "label":  LocalsKeys.searchAuthor},
+                      {
+                        "value": "Book Title",
+                        "label": LocalsKeys.searchBookTitle,
+                      },
+                      {"value": "Author", "label": LocalsKeys.searchAuthor},
                       {"value": "Category", "label": LocalsKeys.searchCategory},
                     ].map((type) {
                       final isSelected = selectedSearchType == type["value"];
@@ -155,21 +164,21 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
                       );
                     }).toList(),
               ),
-        
+
               if (selectedSearchType == "Category") ...[
                 const SizedBox(height: AppSizes.size25),
-        
+
                 Text(
-                   LocalsKeys.searchCategoryType.tr(),
+                  LocalsKeys.searchCategoryType.tr(),
                   style: TextStyle(
                     fontSize: AppSizes.size18,
                     fontWeight: FontWeight.bold,
-                   color: colors.onSurface,
+                    color: colors.onSurface,
                   ),
                 ),
-        
+
                 const SizedBox(height: AppSizes.size12),
-        
+
                 Wrap(
                   spacing: AppSizes.size10,
                   runSpacing: AppSizes.size10,
@@ -179,9 +188,13 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
                           "value": "Main Category",
                           "label": LocalsKeys.searchMainCategory,
                         },
-                        {"value": "Subcategory", "label": LocalsKeys.searchSubcategory,},
+                        {
+                          "value": "Subcategory",
+                          "label": LocalsKeys.searchSubcategory,
+                        },
                       ].map((type) {
-                        final isSelected = selectedCategoryType == type["value"];
+                        final isSelected =
+                            selectedCategoryType == type["value"];
                         return CategoryFilterChip(
                           label: type["label"]!.tr(),
                           selected: isSelected,
@@ -198,9 +211,9 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
                         );
                       }).toList(),
                 ),
-        
+
                 const SizedBox(height: AppSizes.size25),
-        
+
                 Text(
                   LocalsKeys.homeCategories.tr(),
                   style: TextStyle(
@@ -209,16 +222,16 @@ class _SearchFilterPageState extends State<SearchFilterPage> {
                     color: AppColors.onSurface,
                   ),
                 ),
-        
+
                 const SizedBox(height: AppSizes.size12),
-        
+
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: categoryOptions.map((category) {
                       return CategoryFilterChip(
                         label: category == "All"
-                            ?  LocalsKeys.commonAll.tr()
+                            ? LocalsKeys.commonAll.tr()
                             : "search.categories.$category".tr(),
                         selected: selectedCategory == category,
                         margin: const EdgeInsets.only(right: AppSizes.size10),

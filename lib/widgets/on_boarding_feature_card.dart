@@ -26,7 +26,7 @@ class OnboardingFeatureCard extends StatelessWidget {
     return Container(
       height: AppSizes.onboardingFeatureHeight.h,
       decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : AppColors.onPrimary,
+        color: isDark ? AppColors.darkSurface : AppColors.whiteSurface,
         borderRadius: BorderRadius.circular(AppSizes.onboardingFeatureRadius.r),
         border: Border.all(
           width: AppSizes.onboardingFeatureBorderWidth.w,

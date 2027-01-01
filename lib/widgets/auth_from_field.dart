@@ -16,6 +16,9 @@ class AuthFormField extends StatelessWidget {
   final bool obscureText;
   final String? prefixText;
   final TextStyle? prefixStyle;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
+  final bool readOnly;
 
   const AuthFormField({
     super.key,
@@ -28,11 +31,16 @@ class AuthFormField extends StatelessWidget {
     this.obscureText = false,
     this.prefixText,
     this.prefixStyle,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.readOnly = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final bool isPhone = keyboardType == TextInputType.phone;
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -41,57 +49,65 @@ class AuthFormField extends StatelessWidget {
           style: TextStyle(
             fontWeight: FontWeight.w500,
             fontSize: AppSizes.authFieldLabelFontSize.sp,
+            color: isDark ? AppColors.background : AppColors.onSurface,
           ),
         ),
         SizedBox(height: AppSizes.authFieldLabelSpacing.h),
-        Directionality(
-          textDirection: isPhone
-              ? ui.TextDirection.ltr
-              : Directionality.of(context),
-          child: TextFormField(
-            controller: controller,
-            validator: validator,
-            keyboardType: keyboardType,
-            inputFormatters: inputFormatters,
-            obscureText: obscureText,
-            textDirection: keyboardType == TextInputType.phone
-                ? ui.TextDirection.ltr
-                : null,
-            textAlign: keyboardType == TextInputType.phone
-                ? TextAlign.left
-                : TextAlign.start,
-
-            style: TextStyle(
+        TextFormField(
+          controller: controller,
+          validator: validator,
+          keyboardType: keyboardType,
+          inputFormatters: inputFormatters,
+          obscureText: obscureText,
+          readOnly: readOnly,
+          textDirection: isPhone ? ui.TextDirection.ltr : null,
+          textAlign: isPhone ? TextAlign.right : TextAlign.start,
+          style: TextStyle(
+            fontSize: AppSizes.authFieldFontSize.sp,
+            color: isDark ? AppColors.background : AppColors.black,
+          ),
+          decoration: InputDecoration(
+            hintText: hintText,
+            prefixText: prefixText,
+            prefixStyle: prefixStyle,
+            prefixIcon: prefixIcon,
+            suffixIcon: suffixIcon,
+            fillColor: isDark ? AppColors.darkBackground : AppColors.offWhite,
+            hintStyle: TextStyle(
+              color: isDark ? AppColors.cream : AppColors.earthy,
               fontSize: AppSizes.authFieldFontSize.sp,
-              color: AppColors.black,
             ),
-            decoration: InputDecoration(
-              hintText: hintText,
-              prefixText: prefixText,
-              prefixStyle: prefixStyle,
-              fillColor: AppColors.offWhite,
-              hintStyle: TextStyle(
-                color: AppColors.earthy,
-                fontSize: AppSizes.authFieldFontSize.sp,
+            filled: true,
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: AppSizes.authFieldContentHorizontalPadding.w,
+              vertical: AppSizes.authFieldContentVerticalPadding.h,
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppSizes.authFieldRadius.r),
+              borderSide: BorderSide(
+                color: isDark ? AppColors.darkOutline : AppColors.border,
+                width: 1,
               ),
-              filled: true,
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: AppSizes.authFieldContentHorizontalPadding.w,
-                vertical: AppSizes.authFieldContentVerticalPadding.h,
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppSizes.authFieldRadius.r),
+              borderSide: BorderSide(
+                color: isDark ? AppColors.gold : AppColors.primary,
+                width: AppSizes.authFieldFocusedBorderWidth.w,
               ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppSizes.authFieldRadius.r),
-                borderSide: BorderSide(
-                  color: AppColors.putty,
-                  width: AppSizes.authFieldBorderWidth.w,
-                ),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppSizes.authFieldRadius.r),
+              borderSide: BorderSide(
+                color: AppColors.error,
+                width: AppSizes.authFieldBorderWidth.w,
               ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppSizes.authFieldRadius.r),
-                borderSide: BorderSide(
-                  color: AppColors.putty,
-                  width: AppSizes.authFieldFocusedBorderWidth.w,
-                ),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppSizes.authFieldRadius.r),
+              borderSide: BorderSide(
+                color: AppColors.error,
+                width: AppSizes.authFieldFocusedBorderWidth.w,
               ),
             ),
           ),

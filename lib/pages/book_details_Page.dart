@@ -73,7 +73,6 @@ class BookDetailsPage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: AppSizes.size18,
                   color: isDark ? AppColors.gold : AppColors.secondary,
-               
                 ),
               ),
               const SizedBox(height: AppSizes.size8),
@@ -123,7 +122,7 @@ class BookDetailsPage extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isDark
                       ? AppColors.darkSurface
-                      : AppColors.surfaceContainerLow,
+                      : AppColors.whiteSurface,
                   borderRadius: BorderRadius.circular(AppSizes.size12),
                   border: Border.all(
                     color: isDark ? AppColors.darkOutline : AppColors.primary,
@@ -192,7 +191,7 @@ class BookDetailsPage extends StatelessWidget {
                     Text(
                       description,
                       style: TextStyle(
-color: colors.onSurface, 
+                        color: colors.onSurface,
                         fontSize: AppSizes.size16,
                         height: AppSizes.size1_5,
                       ),
@@ -216,7 +215,6 @@ color: colors.onSurface,
                     // );
                   },
                   style: ElevatedButton.styleFrom(
-                   
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(AppSizes.size10),
                     ),
@@ -231,7 +229,7 @@ color: colors.onSurface,
                       ),
                       SizedBox(width: AppSizes.size8),
                       Text(
-LocalsKeys.bookAddToBorrowingCart.tr(), 
+                        LocalsKeys.bookAddToBorrowingCart.tr(),
                         style: TextStyle(
                           fontSize: AppSizes.size20,
                           fontWeight: FontWeight.bold,

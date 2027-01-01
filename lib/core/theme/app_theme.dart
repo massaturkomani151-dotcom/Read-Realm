@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:library_system/core/resources/app_sizes.dart';
 import 'app_colors.dart';
 
@@ -8,7 +9,7 @@ class AppTheme {
       useMaterial3: true,
 
       brightness: Brightness.light,
-
+      fontFamily: GoogleFonts.cairo().fontFamily,
       scaffoldBackgroundColor: AppColors.background,
 
       primaryColor: AppColors.primary,
@@ -18,7 +19,7 @@ class AppTheme {
         onPrimary: AppColors.onPrimary,
         secondary: AppColors.secondary,
         tertiary: AppColors.tertiary,
-        surface: AppColors.background,
+        surface: AppColors.whiteSurface,
         error: AppColors.error,
         onSurface: AppColors.onSurface,
         outline: AppColors.outline,
@@ -32,7 +33,7 @@ class AppTheme {
       ),
 
       cardTheme: CardThemeData(
-        color: AppColors.surfaceContainerLow,
+        color: AppColors.whiteSurface,
         elevation: AppSizes.size0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSizes.size16),
@@ -53,7 +54,7 @@ class AppTheme {
 
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surfaceContainerLow,
+        fillColor: AppColors.surfaceContainer,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSizes.size12),
           borderSide: const BorderSide(color: AppColors.outline),
@@ -71,14 +72,14 @@ class AppTheme {
       useMaterial3: true,
 
       brightness: Brightness.dark,
-
+      fontFamily: GoogleFonts.cairo().fontFamily,
       scaffoldBackgroundColor: AppColors.darkBackground,
 
-      primaryColor: AppColors.gold,
+      primaryColor: AppColors.primary,
 
       colorScheme: const ColorScheme.dark(
-        primary: AppColors.gold,
-        onPrimary: AppColors.primary,
+        primary: AppColors.primary,
+        onPrimary: AppColors.onPrimary,
         secondary: AppColors.secondary,
         tertiary: AppColors.border,
         surface: AppColors.darkBackground,
@@ -105,8 +106,8 @@ class AppTheme {
 
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.gold,
-          foregroundColor: AppColors.primary,
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.onPrimary,
           elevation: AppSizes.size0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSizes.size12),

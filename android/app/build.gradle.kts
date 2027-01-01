@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.example.library_system"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
